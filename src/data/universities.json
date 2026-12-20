@@ -128,9 +128,10 @@
           "IBA aptitude test (English and Maths)",
           "Interview for business programmes"
         ],
-        "minimums": null,
+        "minimums": "HSC 60% (Pre-Engineering, or General with Mathematics) for BS Computer Science; HSC 65% for BBA. A Level: an average of C across at least 3 subjects, with at least C in Mathematics for BS CS, Mathematics and Economics and Mathematics.",
         "tests": "One common aptitude test covers all three schools (SBS, SMCS, SESS). Each school needs its own fee voucher.",
-        "confidence": "official"
+        "confidence": "official",
+        "minimumsSource": "https://admissions.iba.edu.pk/undergraduate-admission-criteria-Fall2024.php"
       },
       "deadlines": [
         {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { CaretDown, ArrowSquareOut, CheckCircle, Circle } from '@phosphor-icons/react'
-import { universities, evaluate, evaluateGeneric, academics, fmt, weightsFor, testFor, testScore, type Profile, type University, type Field as FieldT, type Badge } from '../lib/merit'
+import { universities, evaluate, chancePercent, evaluateGeneric, academics, fmt, weightsFor, testFor, testScore, type Profile, type University, type Field as FieldT, type Badge } from '../lib/merit'
 import { Card, ChanceBadge, SourceTag, LogoTile } from './ui'
 import { Stagger, StaggerItem } from './motion'
 import { UNI_LOGO, UNI_SHORT, UNI_WEBSITE, sectorLabel } from '../lib/brand'
@@ -142,7 +142,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
                             <td className="py-3 pr-3 tabular-nums text-ink">{r.aggregate !== null ? `${r.aggregate.toFixed(1)}%` : '-'}</td>
                             <td className="py-3 pr-3 tabular-nums text-ink">{r.badge === 'ineligible' ? '-' : needText(r.needOnTest, hasTest)}</td>
                             <td className="py-3">
-                              <ChanceBadge badge={r.badge} />
+                              <ChanceBadge badge={r.badge} percent={r.aggregate !== null && pr.lastClosingMerit !== null && r.badge !== 'ineligible' ? chancePercent(r.aggregate, pr.lastClosingMerit) : null} />
                               {r.reason && <span className="mt-1 block text-[13px] text-muted">{r.reason}</span>}
                             </td>
                           </tr>
@@ -215,6 +215,7 @@ export function UniversitiesTab({ profile }: { profile: Profile }) {
         <span className="flex items-center gap-1.5"><ChanceBadge badge="safe" /> 2 or more points above last closing</span>
         <span className="flex items-center gap-1.5"><ChanceBadge badge="target" /> within 2 points</span>
         <span className="flex items-center gap-1.5"><ChanceBadge badge="reach" /> 2 or more points below</span>
+        <span className="basis-full">The percentage is an estimated chance from the gap between your aggregate and last year's closing merit: level with it is 50%, 2 points above is about 73%. Cutoffs move a little each year, so it never goes above 97%.</span>
       </div>
 
       <Stagger className="flex flex-col gap-3">

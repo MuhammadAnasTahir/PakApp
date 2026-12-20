@@ -74,7 +74,7 @@ const badgeStyles: Record<Badge, { label: string; cls: string }> = {
 }
 
 /** Re-keyed on change, so a badge that flips (Target to Safe) pops in. */
-export function ChanceBadge({ badge }: { badge: Badge }) {
+export function ChanceBadge({ badge, percent }: { badge: Badge; percent?: number | null }) {
   const b = badgeStyles[badge]
   const reduce = useReducedMotion()
   return (
@@ -86,6 +86,7 @@ export function ChanceBadge({ badge }: { badge: Badge }) {
       className={`inline-flex h-6 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold ${b.cls}`}
     >
       {b.label}
+      {percent != null && <span className="ml-1.5 border-l border-current/25 pl-1.5 tabular-nums">{percent}%</span>}
     </motion.span>
   )
 }

@@ -297,6 +297,45 @@ export function evaluateMdcat(p: Profile): { aggregate: number | null; academicP
   return { aggregate: Math.round((academicPart + (s / t) * 100 * 0.5) * 10000) / 10000, academicPart }
 }
 
+/**
+ * Estimated chance of admission from how far the aggregate sits above or below last year's closing merit.
+ * Cutoffs move by a point or two between years, so a logistic curve maps the margin to a probability:
+ * level with the cutoff is 50%, 2 points above is about 73%. Capped at 3% and 97%: nothing is certain.
+ * spread is 2 points for universities and 1 for MBBS, where closing merits move less.
+ */
+export function chancePercent(agg: number, closing: number, spread = 2) {
+  const p = 100 / (1 + Math.exp(-(agg - closing) / spread))
+  return Math.min(97, Math.max(3, Math.round(p)))
+}
+
+const avg = (xs: number[]) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : null)
+
+/**
+ * Whether the student meets a holistic university's published minimum marks. null when marks are missing.
+ * LUMS: Matric and FSc 75%, or a B average (75) in 8 O Levels and 3 A Levels.
+ * IBA (admissions.iba.edu.pk): HSC 60% for BS CS and 65% for BBA, or an average of C across 3 A Levels.
+ */
+export function holisticEligibility(id: string, p: Profile): { ok: boolean; rule: string } | null {
+  const a = academics(p)
+  if (a.ssc === null || a.hssc === null) return null
+  if (id === 'lums') {
+    if (p.track === 'alevel') {
+      const o = avg(p.oGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0)), al = avg(p.aGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0))
+      return { ok: (o ?? 0) >= 75 && (al ?? 0) >= 75, rule: 'LUMS asks for a B average in 8 O Levels and 3 A Levels.' }
+    }
+    return { ok: a.ssc >= 75 && a.hssc >= 75, rule: 'LUMS asks for 75% in matric and in FSc.' }
+  }
+  if (id === 'iba') {
+    if (p.track === 'alevel') {
+      const pts: Record<string, number> = { 'A*': 4, A: 4, B: 3, C: 2, D: 1, E: 0, U: 0 }
+      const best = p.aGrades.filter(Boolean).map((g) => pts[g] ?? 0).sort((x, y) => y - x).slice(0, 3)
+      return { ok: best.length === 3 && best.reduce((s, x) => s + x, 0) >= 6, rule: 'IBA asks for an average of C across 3 A Levels.' }
+    }
+    return { ok: a.hssc >= 60, rule: a.hssc >= 65 ? 'IBA asks for 60% in FSc for computer science and 65% for BBA.' : 'Meets IBA\'s 60% for computer science; BBA needs 65% in FSc.' }
+  }
+  return null
+}
+
 export function mdcatBadge(agg: number, closing: number): Badge {
   if (agg >= closing + 1) return 'safe'
   if (agg <= closing - 1) return 'reach'

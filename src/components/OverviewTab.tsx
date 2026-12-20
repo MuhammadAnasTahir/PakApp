@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, UserCircle } from '@phosphor-icons/react'
-import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes, testFor, evaluateGeneric } from '../lib/merit'
+import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes, testFor, evaluateGeneric, chancePercent, holisticEligibility } from '../lib/merit'
 import { upcoming, daysLeft } from '../lib/deadlines'
 import { Card, Button, ChanceBadge, LogoTile } from './ui'
 import { LogoMark } from './Logo'
@@ -14,6 +14,8 @@ interface Row {
   agg: number | null; closing: number | null; badge: Badge
   /** Shown when there is no aggregate: the test score needed, or why there is none. */
   note?: string
+  /** LUMS and IBA: whether the published minimum marks are met. */
+  eligible?: boolean | null
 }
 
 /** One university's rows, best chance first. */
@@ -23,8 +25,11 @@ function uniRows(u: (typeof universities)[number], p: Profile): Row[] {
   const base = { uniId: u.id, uni: u.name }
   // LUMS and IBA publish no formula; PIEAS and NED publish a formula but no programme cutoffs.
   if (!u.programs.length) {
-    if (u.admissionType === 'holistic')
-      return [{ ...base, prog: 'Undergraduate admission', agg: null, closing: null, badge: 'none', note: u.id === 'lums' ? 'Decided by overall review. Science and engineering need SAT, ACT or LCAT.' : 'Decided by the IBA aptitude test and an interview.' }]
+    if (u.admissionType === 'holistic') {
+      const e = holisticEligibility(u.id, p)
+      const how = u.id === 'lums' ? 'Admission is by overall review; science and engineering also need SAT, ACT or LCAT.' : 'Admission is by the IBA aptitude test and an interview.'
+      return [{ ...base, prog: 'Undergraduate programmes', agg: null, closing: null, badge: 'none', eligible: e?.ok ?? null, note: e ? `${e.ok ? 'You meet the minimum marks.' : e.rule} ${how}` : how }]
+    }
     const g = evaluateGeneric(u, 'engineering', p)
     return [{ ...base, prog: 'Engineering and science programmes', agg: null, closing: null, badge: 'none', note: g !== null ? `Your aggregate is ${g.toFixed(1)}%. No programme cutoffs are published.` : `Add your ${t?.short ?? 'test'} score for an aggregate. No programme cutoffs are published.` }]
   }
@@ -86,7 +91,11 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
           ) : (
             <p className="hidden max-w-[260px] text-right text-[13px] text-body sm:block">{r.note}</p>
           )}
-          <div className="shrink-0 text-right sm:w-[96px]">{r.agg !== null || r.badge === 'reach' ? <ChanceBadge badge={r.badge} /> : <span className="inline-flex h-6 items-center whitespace-nowrap rounded-full bg-[#eef0ef] px-2.5 text-[13px] font-semibold text-muted">{r.note?.startsWith('Needs') ? 'Add score' : r.note?.startsWith('Decided') ? 'Review' : 'No cutoff'}</span>}</div>
+          <div className="shrink-0 text-right sm:w-[112px]">
+            {r.agg !== null && r.closing !== null ? <ChanceBadge badge={r.badge} percent={chancePercent(r.agg, r.closing)} />
+              : r.eligible != null ? <span className={`inline-flex h-6 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold ${r.eligible ? 'bg-safe-bg text-safe' : 'bg-[#eef0ef] text-muted'}`}>{r.eligible ? 'Eligible' : 'Not eligible'}</span>
+              : r.badge === 'reach' ? <ChanceBadge badge="reach" /> : null}
+          </div>
         </StaggerItem>
       ))}
     </Stagger>
