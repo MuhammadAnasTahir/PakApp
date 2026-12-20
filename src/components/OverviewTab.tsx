@@ -228,8 +228,8 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
   const sat = p.satScore ? `SAT ${p.satScore}` : p.actScore ? `ACT ${p.actScore}` : '-'
 
   const stats = [
-    { label: p.track === 'alevel' ? 'O Level equivalent' : 'Matric', value: a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-' },
-    { label: p.track === 'alevel' ? 'A Level equivalent' : 'FSc', value: a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-' },
+    { label: p.track === 'alevel' ? 'Matric equivalent (IBCC)' : 'Matric', value: a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-', sub: p.track === 'alevel' && a.ssc !== null ? `${Math.round(a.ssc * 11)} of 1100 marks` : null },
+    { label: p.track === 'alevel' ? 'FSc equivalent (IBCC)' : 'FSc', value: a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-', sub: p.track === 'alevel' && a.hssc !== null ? `${Math.round(a.hssc * 11)} of 1100 marks` : null },
     m.entry || !m.sat
       ? { label: 'Entry tests entered', value: `${TESTS.filter((t) => p.tests?.[t.id]).length} of ${TESTS.length}` }
       : { label: 'SAT or ACT', value: sat },
@@ -250,6 +250,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
           <div key={s.label} className="px-5 py-4">
             <p className="text-[13px] text-muted">{s.label}</p>
             <p className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{s.value}</p>
+            {'sub' in s && s.sub && <p className="text-[13px] tabular-nums text-muted">{s.sub}</p>}
           </div>
         ))}
         <div className="col-span-2 flex items-center gap-4 border-t border-line px-5 py-4 sm:col-span-1 sm:border-t-0">

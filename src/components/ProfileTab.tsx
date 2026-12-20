@@ -273,14 +273,17 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
           <h3 className="text-[15px] font-semibold text-ink">Your academic record</h3>
           <dl className="mt-4 grid grid-cols-2 gap-4">
             <div>
-              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'O Level equivalent' : 'Matric'}</dt>
+              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'Matric equivalent (IBCC)' : 'Matric'}</dt>
               <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-'}</dd>
+              {profile.track === 'alevel' && a.ssc !== null && <dd className="text-[13px] tabular-nums text-muted">{Math.round(a.ssc * 11)} of 1100</dd>}
             </div>
             <div>
-              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'A Level equivalent' : 'FSc'}</dt>
+              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'FSc equivalent (IBCC)' : 'FSc'}</dt>
               <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-'}</dd>
+              {profile.track === 'alevel' && a.hssc !== null && <dd className="text-[13px] tabular-nums text-muted">{Math.round(a.hssc * 11)} of 1100</dd>}
             </div>
           </dl>
+          {profile.track === 'alevel' && <p className="mt-3 text-[13px] leading-relaxed text-body">IBCC converts each grade to marks: A* 90, A 85, B 75, C 65, D 55, E 45. Matric equivalent uses your best 8 O Levels; FSc equivalent adds your best 3 A Levels.</p>}
           <p className="mt-4 text-[13px] leading-relaxed text-muted">
             Saved on this device only. Nothing is sent anywhere except the photo you choose to upload.
           </p>

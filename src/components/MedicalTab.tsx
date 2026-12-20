@@ -11,13 +11,13 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
   const notPreMed = !medicalEligible(profile)
   const alevel = profile.track === 'alevel'
   const groupRule = alevel ? 'MBBS needs Biology as one of your A Levels.' : 'MBBS needs FSc Pre-Medical, or Biology at A Level.'
-  const hsscName = alevel ? 'your A Level equivalent' : 'FSc'
+  const hsscName = alevel ? 'your IBCC FSc equivalent' : 'FSc'
 
   return (
     <div>
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">Medical colleges</h1>
-        <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-body">Your MBBS merit for Punjab's public medical colleges is made of 10% of your {alevel ? 'O Level equivalent' : 'matric marks'}, 40% of your {alevel ? 'A Level equivalent' : 'FSc marks'} and 50% of your MDCAT score. This is the same method the University of Health Sciences in Lahore uses to make its merit lists.</p>
+        <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-body">Your MBBS merit for Punjab's public medical colleges is made of 10% of your {alevel ? 'IBCC Matric equivalent' : 'matric marks'}, 40% of your {alevel ? 'IBCC FSc equivalent' : 'FSc marks'} and 50% of your MDCAT score. This is the same method the University of Health Sciences in Lahore uses to make its merit lists.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
