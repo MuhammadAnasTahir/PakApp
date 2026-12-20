@@ -1,0 +1,1369 @@
+{
+  "meta": {
+    "lastVerified": "2026-12-20",
+    "confidenceLevels": {
+      "official": "Read from the university's or board's own site or PDF on 2026-12-20",
+      "third-party": "Only found on prep or aggregator sites; show a 'verify' badge",
+      "inferred": "Worked out from official text that is ambiguous; show a 'verify' badge"
+    },
+    "note": "null means not published or not found. The UI must show 'Not published', never a guess.",
+    "badgeRules": {
+      "safe": "aggregate >= closing + 2",
+      "target": "within 2 points of closing",
+      "reach": "aggregate <= closing - 2",
+      "notEligible": "below the minimum % or the wrong group"
+    }
+  },
+  "ibcc": {
+    "confidence": "official",
+    "source": "https://ibcc.edu.pk/?p=5225",
+    "gradeToMarks": {
+      "A*": 90,
+      "A": 85,
+      "B": 75,
+      "C": 65,
+      "D": 55,
+      "E": 45,
+      "U": 0
+    },
+    "notes": "A* counts as 'above 90' from the 2021 session onward; 90 is used. Equivalence is usually 8 O Level subjects (Matric) and 8 O Level plus 3 A Level subjects out of 1100 (FSc). FAST shows O Level as (sum/800) x 850, and O Level 800 plus 3 A Levels out of 1100.",
+    "fastExampleSource": "https://www.nu.edu.pk/Admissions/OALevelEquivalance"
+  },
+  "universities": [
+    {
+      "id": "lums",
+      "name": "LUMS",
+      "fullName": "Lahore University of Management Sciences",
+      "city": "Lahore",
+      "sector": "private",
+      "admissionType": "holistic",
+      "holistic": {
+        "criteria": [
+          "Academic background",
+          "Admission test (SAT, ACT or LCAT)",
+          "Online application",
+          "Documents and fee",
+          "Application review",
+          "Interview, if called"
+        ],
+        "minimums": "Matric 75% and FSc 75%, or O Level with 8 subjects including Maths at an average of B, or A Level with 3 full-credit subjects at an average of B. American high school diploma: 75% or B. IB Diploma: 29/45.",
+        "tests": "SBASSE (science and engineering) needs one of SAT, ACT or LCAT. LCAT is paper-based, given once, with 2 verbal and 2 maths sections and no calculator. Only the best single SAT or ACT sitting counts.",
+        "confidence": "official"
+      },
+      "deadlines": [
+        {
+          "label": "Online application deadline",
+          "date": "2027-01-27",
+          "time": "17:00",
+          "confidence": "official"
+        },
+        {
+          "label": "Upload documents and pay fee",
+          "date": "2027-01-28",
+          "confidence": "official"
+        },
+        {
+          "label": "Financial aid application and teacher evaluations",
+          "date": "2027-02-26",
+          "confidence": "official"
+        },
+        {
+          "label": "Last SAT date accepted",
+          "date": "2027-03-06",
+          "confidence": "official"
+        },
+        {
+          "label": "LCAT (tentative)",
+          "date": "2027-03-21",
+          "confidence": "official"
+        },
+        {
+          "label": "Last ACT date accepted",
+          "date": "2027-04-10",
+          "confidence": "official"
+        },
+        {
+          "label": "Decisions",
+          "date": "2027-04",
+          "endDate": "2027-07",
+          "approx": true,
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": 12500,
+        "lcat": 7500,
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Submit the online application (you can choose up to 2 schools)",
+        "Upload scanned supporting documents",
+        "Pay the Rs 12,500 application fee",
+        "Apply for financial aid if needed",
+        "Ask your teachers to submit evaluations",
+        "Take the SAT, ACT or LCAT before its deadline"
+      ],
+      "documents": [
+        "Scanned academic documents",
+        "SAT or ACT score report, if taken",
+        "Teacher evaluations"
+      ],
+      "portal": "https://admissions.lums.edu.pk/",
+      "programs": [],
+      "sources": [
+        "https://lums.edu.pk/node/826",
+        "https://lums.edu.pk/node/901",
+        "https://admission.lums.edu.pk/undergraduate-programmes"
+      ]
+    },
+    {
+      "id": "iba",
+      "name": "IBA Karachi",
+      "fullName": "Institute of Business Administration Karachi",
+      "city": "Karachi",
+      "sector": "public",
+      "admissionType": "holistic",
+      "holistic": {
+        "criteria": [
+          "IBA aptitude test (English and Maths)",
+          "Interview for business programmes"
+        ],
+        "minimums": null,
+        "tests": "One common aptitude test covers all three schools (SBS, SMCS, SESS). Each school needs its own fee voucher.",
+        "confidence": "official"
+      },
+      "deadlines": [
+        {
+          "label": "Round 1 aptitude test",
+          "date": "2026-12-20",
+          "confidence": "official"
+        },
+        {
+          "label": "Round 2 forms open",
+          "date": "2027-01-01",
+          "confidence": "official"
+        },
+        {
+          "label": "Round 2 form deadline",
+          "date": "2027-03-08",
+          "confidence": "official"
+        },
+        {
+          "label": "Round 2 aptitude test",
+          "date": "2027-03-21",
+          "confidence": "official"
+        },
+        {
+          "label": "Round 3 form deadline",
+          "date": "2027-06-09",
+          "confidence": "official"
+        },
+        {
+          "label": "Round 3 aptitude test",
+          "date": "2027-06-20",
+          "confidence": "official"
+        },
+        {
+          "label": "Classes begin",
+          "date": "2027-08-23",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null
+      },
+      "howToApply": [
+        "Apply online (online only)",
+        "Pay a fee voucher for each school you apply to",
+        "Download the admit card",
+        "Take the aptitude test in person",
+        "Attend the interview if shortlisted"
+      ],
+      "documents": [],
+      "portal": "https://onlineadmission.iba.edu.pk/",
+      "programs": [],
+      "sources": [
+        "https://admissions.iba.edu.pk/admissions_schedule.php",
+        "https://admissions.iba.edu.pk/"
+      ]
+    },
+    {
+      "id": "giki",
+      "name": "GIKI",
+      "fullName": "Ghulam Ishaq Khan Institute of Engineering Sciences and Technology",
+      "city": "Topi, Swabi",
+      "sector": "private",
+      "admissionType": "formula",
+      "formula": {
+        "ssc": 0.15,
+        "hssc": 0,
+        "test": 0.85,
+        "testName": "GIKI Admission Test",
+        "testTotal": null,
+        "confidence": "inferred",
+        "notes": "The official page prints test 85% and Matric or equivalent 15%, with O Level (for A Level students) or the last completed qualification taking the 15% instead. The 85/15 reading should be verified."
+      },
+      "eligibility": {
+        "minSsc": null,
+        "minHssc": 60,
+        "confidence": "official",
+        "groups": "60% each in Maths, Physics and overall (Pre-Engineering, ICS, or Pre-Medical with additional maths). Management Sciences: 60% overall. A Level: D or above in Maths and Physics."
+      },
+      "deadlines": [
+        {
+          "label": "2027 cycle",
+          "date": null,
+          "note": "Not announced. In 2026, applications ran 15 Mar to 15 Jun and the test was 6 to 10 Jul.",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null,
+        "admission": 75000,
+        "semesterEngineering": 470000,
+        "semesterManagement": 412500,
+        "note": "2025-26 freshman fees, tuition plus hostel",
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Register at admissions.giki.edu.pk",
+        "Fill in the form and pay the processing fee",
+        "Take the GIKI admission test (Maths and Physics MCQs)",
+        "Check the merit list"
+      ],
+      "documents": [],
+      "portal": "https://admissions.giki.edu.pk/",
+      "programs": [
+        {
+          "name": "BS Computer Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 79,
+          "meritYear": null,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/giki-merit-list",
+          "range": [
+            78,
+            80
+          ]
+        },
+        {
+          "name": "BS Mechanical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 77,
+          "meritYear": null,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/giki-merit-list",
+          "range": [
+            76,
+            78
+          ]
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 76,
+          "meritYear": null,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/giki-merit-list",
+          "range": [
+            75,
+            77
+          ]
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 73.5,
+          "meritYear": null,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/giki-merit-list",
+          "range": [
+            72,
+            75
+          ]
+        },
+        {
+          "name": "BS Management Sciences",
+          "field": "business",
+          "lastClosingMerit": 71,
+          "meritYear": null,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/giki-merit-list",
+          "range": [
+            70,
+            72
+          ]
+        }
+      ],
+      "sources": [
+        "https://giki.edu.pk/admissions/admissions-undergraduates/",
+        "https://giki.edu.pk/admissions/admissions-undergraduates/eligibility-criteria/",
+        "https://giki.edu.pk/admissions/admissions-undergraduates/ugrad-fees-and-expenses/"
+      ],
+      "closingMeritNote": "GIKI doesn't publish merit lists. These are prep-site ranges from past applicants, with no year given."
+    },
+    {
+      "id": "nust",
+      "name": "NUST",
+      "fullName": "National University of Sciences and Technology",
+      "city": "Islamabad",
+      "sector": "public",
+      "admissionType": "formula",
+      "formula": {
+        "ssc": 0.1,
+        "hssc": 0.15,
+        "test": 0.75,
+        "testName": "NET",
+        "testTotal": null,
+        "confidence": "official",
+        "notes": "FSc Part-1 is used if Part-2 is not out. For final-year A Level candidates, the O Level equivalence carries 25% (Matric + FSc). With the ACT/SAT basis the split is the same 75/15/10. NET total marks are not stated on the official pages, so the test is entered as a percentage."
+      },
+      "eligibility": {
+        "minSsc": 60,
+        "minHssc": 60,
+        "confidence": "official",
+        "groups": "Engineering: Pre-Engineering, ICS, or Pre-Medical (an 8-week maths course is needed without additional maths). Computing: Pre-Engineering, ICS, or Pre-Medical (deficient maths courses). BBA/Social Sciences: any group. Biotech/Env Sci: Pre-Medical."
+      },
+      "testSubjects": "NET-Engineering: Maths 50, Physics 30, English 20. NET-Applied Sciences: Biology 50, Chemistry 30, English 20. NET-Business: Quant 50, English 50.",
+      "deadlines": [
+        {
+          "label": "NET Series 2 registration closes",
+          "date": "2027-01-17",
+          "confidence": "official"
+        },
+        {
+          "label": "NET Series 2 computer-based test (Islamabad) starts",
+          "date": "2027-01-23",
+          "confidence": "official"
+        },
+        {
+          "label": "NET Series 2 paper-based test (Karachi)",
+          "date": "2027-03-13",
+          "endDate": "2027-03-16",
+          "confidence": "official"
+        },
+        {
+          "label": "NET Series 3 registration",
+          "date": "2027-02",
+          "approx": true,
+          "confidence": "official"
+        },
+        {
+          "label": "NET Series 4 registration",
+          "date": "2027-04",
+          "approx": true,
+          "confidence": "official"
+        },
+        {
+          "label": "ACT/SAT basis registration closes",
+          "date": "2027-07-25",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": 5000,
+        "applicationNote": "Rs 5,000 per NET attempt",
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Register at ugadmissions.nust.edu.pk with your email",
+        "Fill in the online form and upload a recent passport photo",
+        "Print the fee invoice from My Account and pay through 1Link or by card",
+        "Pick your computer-based test date and session, then print the admit card",
+        "Take the NET. Your best score across series counts",
+        "Check the merit list and pay admission dues on time"
+      ],
+      "documents": [
+        "Passport photo",
+        "CNIC or B-Form",
+        "Matric and FSc marks sheets, or IBCC equivalence"
+      ],
+      "portal": "https://ugadmissions.nust.edu.pk/",
+      "programs": [
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 76.8,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 78.8,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BS Data Science",
+          "field": "computing",
+          "lastClosingMerit": 76,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 76.2,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BE Computer Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 76.1,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BE Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 74.2,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SEECS Islamabad"
+        },
+        {
+          "name": "BE Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 67.8,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "CoEME Rawalpindi"
+        },
+        {
+          "name": "BE Mechanical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 73.2,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SMME Islamabad"
+        },
+        {
+          "name": "BE Civil Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 65.2,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "NICE Islamabad"
+        },
+        {
+          "name": "BE Chemical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 66,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SCME Islamabad"
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 67.9,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "PNEC Karachi"
+        },
+        {
+          "name": "BBA",
+          "field": "business",
+          "lastClosingMerit": 72,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "NBS Islamabad"
+        },
+        {
+          "name": "BS Economics",
+          "field": "business",
+          "lastClosingMerit": 70.8,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "S3H Islamabad"
+        },
+        {
+          "name": "BS Biotechnology",
+          "field": "sciences",
+          "lastClosingMerit": 75,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "ASAB Islamabad"
+        },
+        {
+          "name": "B.Architecture",
+          "field": "other",
+          "lastClosingMerit": 71.2,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://parhlai.com/blog/nust-closing-merit-2026",
+          "campus": "SADA Islamabad"
+        }
+      ],
+      "closingMeritNote": "Estimated 2026 aggregates from a prep site (Parhlai), not official NUST figures.",
+      "sources": [
+        "https://nust.edu.pk/admissions/undergraduates/merit-criteria-for-admission-on-net-basis/",
+        "https://nust.edu.pk/admissions/undergraduates/eligibility-criteria-for-ug-programmes/",
+        "https://nust.edu.pk/admissions/undergraduates/dates-to-remember/",
+        "https://nust.edu.pk/admissions/undergraduates/ug-admission-application-processing-fee/"
+      ]
+    },
+    {
+      "id": "fast",
+      "name": "FAST-NUCES",
+      "fullName": "National University of Computer and Emerging Sciences",
+      "city": "Islamabad, Lahore, Karachi, Peshawar, Chiniot-Faisalabad, Multan",
+      "sector": "private",
+      "admissionType": "formula",
+      "formulaByGroup": {
+        "engineering": {
+          "ssc": 0.17,
+          "hssc": 0.5,
+          "test": 0.33,
+          "minSsc": 60,
+          "minHssc": 60,
+          "programs": "BS Civil, Electrical, Computer Engineering"
+        },
+        "computing": {
+          "ssc": 0.1,
+          "hssc": 0.4,
+          "test": 0.5,
+          "minSsc": 60,
+          "minHssc": 50,
+          "programs": "BS AI, CS, Cyber Security, Data Science, Software Engineering"
+        },
+        "business": {
+          "ssc": 0.1,
+          "hssc": 0.4,
+          "test": 0.5,
+          "minSsc": 60,
+          "minHssc": 50,
+          "programs": "BBA, BS Accounting & Finance, Business Analytics, FinTech"
+        }
+      },
+      "formula": {
+        "testName": "NU Admission Test, SAT or NTS NAT",
+        "testTotal": null,
+        "confidence": "official",
+        "notes": "Pick one test option only. The FSc marks used, in order: Part I+II, then Part I, then the IBCC A Level equivalence, then the IBCC O Level equivalence. The test is computer-based with negative marking."
+      },
+      "deadlines": [
+        {
+          "label": "Spring 2027 applications close",
+          "date": "2027-01-02",
+          "confidence": "official"
+        },
+        {
+          "label": "Spring 2027 admission test",
+          "date": "2027-01-09",
+          "confidence": "official"
+        },
+        {
+          "label": "Spring 2027 merit list",
+          "date": "2027-01-11",
+          "confidence": "official"
+        },
+        {
+          "label": "Fall 2027 cycle",
+          "date": null,
+          "note": "Not yet announced. The Fall 2026 test was held in July.",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null,
+        "admission": 30000,
+        "perCreditHour": 12000,
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Apply online at admissions.nu.edu.pk and note your Application Reference Number",
+        "Pay the application fee at the designated bank",
+        "Print the admit card with your test roll number",
+        "Take the computer-based test on the admit-card date",
+        "Watch for the merit list by SMS and email"
+      ],
+      "documents": [
+        "JPG photo and documents under 1 MB",
+        "Matric and FSc marks sheets, or IBCC equivalence"
+      ],
+      "portal": "https://admissions.nu.edu.pk/",
+      "programs": [
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 68.5,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://www.ilmkidunya.com/colleges/national-university-of-computer-emerging-sciences-islamabad-merit-lists.aspx",
+          "campus": "Lahore",
+          "range": [
+            68,
+            69
+          ]
+        },
+        {
+          "name": "BS Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 64,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://www.ilmkidunya.com/colleges/national-university-of-computer-emerging-sciences-islamabad-merit-lists.aspx",
+          "campus": "Lahore"
+        },
+        {
+          "name": "BBA",
+          "field": "business",
+          "lastClosingMerit": 51,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://www.ilmkidunya.com/colleges/national-university-of-computer-emerging-sciences-islamabad-merit-lists.aspx",
+          "campus": "Lahore",
+          "range": [
+            50,
+            52
+          ]
+        },
+        {
+          "name": "BS Accounting & Finance",
+          "field": "business",
+          "lastClosingMerit": 51,
+          "meritYear": 2026,
+          "confidence": "third-party",
+          "source": "https://www.ilmkidunya.com/colleges/national-university-of-computer-emerging-sciences-islamabad-merit-lists.aspx",
+          "campus": "Lahore",
+          "range": [
+            50,
+            52
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.nu.edu.pk/Admissions/EligibilityCriteria",
+        "https://www.nu.edu.pk/Admissions/Schedule",
+        "https://www.nu.edu.pk/Admissions/FeeStructure",
+        "https://www.nu.edu.pk/Admissions/HowToApply"
+      ]
+    },
+    {
+      "id": "pieas",
+      "name": "PIEAS",
+      "fullName": "Pakistan Institute of Engineering and Applied Sciences",
+      "city": "Islamabad",
+      "sector": "public",
+      "admissionType": "formula",
+      "formula": {
+        "ssc": 0.15,
+        "hssc": 0.25,
+        "test": 0.6,
+        "testName": "PIEAS Written Test (percentile score)",
+        "testTotal": 100,
+        "confidence": "official",
+        "notes": "Uses FSc Part I. O Level and A Level students get the full 40% academic share from IBCC equivalence. The test is 100 MCQs in 3 hours. The test score is a percentile, so entering a raw percentage is an approximation."
+      },
+      "eligibility": {
+        "minSsc": 60,
+        "minHssc": 60,
+        "confidence": "official"
+      },
+      "deadlines": [
+        {
+          "label": "2027 cycle",
+          "date": null,
+          "note": "Not announced. In 2026 the advertisement was on 8 Feb and the tests were on 12 Apr and 12 Jul.",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": 3500,
+        "applicationLate": 4000,
+        "admissionCharges": 35000,
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Apply on the PIEAS admission portal",
+        "Print the bank challan and pay Rs 3,500",
+        "Print your call letter after the fee is verified",
+        "Take the written test",
+        "Check your merit number and update your degree preferences"
+      ],
+      "documents": [],
+      "portal": "https://red.pieas.edu.pk/pieasadmission/lgn.aspx",
+      "programs": [],
+      "sources": [
+        "https://admissions.pieas.edu.pk/Admissions/Contents/Information%20leaflet%20BS-Programs-Updated_02012026.pdf",
+        "https://admissions.pieas.edu.pk/Admissions/schedule.html"
+      ]
+    },
+    {
+      "id": "comsats",
+      "name": "COMSATS",
+      "fullName": "COMSATS University Islamabad",
+      "city": "Islamabad, Lahore, Wah, Abbottabad, Attock, Sahiwal, Vehari",
+      "sector": "public",
+      "admissionType": "formula",
+      "formula": {
+        "ssc": 0.1,
+        "hssc": 0.4,
+        "test": 0.5,
+        "testName": "NTS NAT",
+        "testTotal": 100,
+        "confidence": "third-party",
+        "notes": "The official portal is script-rendered and couldn't be read. The 10/40/50 split is the most common figure on third-party sites; one site gives 50/50 with no Matric. Verify this."
+      },
+      "eligibility": {
+        "minSsc": null,
+        "minHssc": 50,
+        "confidence": "third-party"
+      },
+      "deadlines": [
+        {
+          "label": "Spring 2027 admissions open (announced 19 Dec 2026)",
+          "date": "2026-12-19",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null,
+        "admission": 22000,
+        "semesterCS": 146000,
+        "semesterEngineering": 151500,
+        "note": "Fall 2025 fee structure",
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Take the NTS NAT",
+        "Apply online at admissions.comsats.edu.pk",
+        "Pay the processing fee",
+        "Check the merit lists on the portal"
+      ],
+      "documents": [],
+      "portal": "https://admissions.comsats.edu.pk/",
+      "programs": [
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 87.5,
+          "meritYear": 2024,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 86,
+          "meritYear": 2024,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 83,
+          "meritYear": 2024,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BBA",
+          "field": "business",
+          "lastClosingMerit": 78,
+          "meritYear": 2024,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 87.73,
+          "meritYear": 2025,
+          "confidence": "third-party",
+          "source": "https://educated.pk/comsats-merit-list-spring-fall/",
+          "campus": "Lahore"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 85.31,
+          "meritYear": 2025,
+          "confidence": "third-party",
+          "source": "https://educated.pk/comsats-merit-list-spring-fall/",
+          "campus": "Lahore"
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 86.05,
+          "meritYear": 2025,
+          "confidence": "third-party",
+          "source": "https://educated.pk/comsats-merit-list-spring-fall/",
+          "campus": "Lahore"
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 79,
+          "meritYear": 2024,
+          "confidence": "third-party",
+          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
+          "campus": "Abbottabad"
+        }
+      ],
+      "sources": [
+        "https://www.comsats.edu.pk/comsats-admissions",
+        "https://www.comsats.edu.pk/fee-structure",
+        "https://parhlai.com/merit-calculator/comsats"
+      ]
+    },
+    {
+      "id": "ned",
+      "name": "NED",
+      "fullName": "NED University of Engineering and Technology",
+      "city": "Karachi",
+      "sector": "public",
+      "admissionType": "formula",
+      "formula": {
+        "ssc": 0,
+        "hssc": 0.4,
+        "test": 0.6,
+        "testName": "NED Pre-Admission Entry Test",
+        "testTotal": 100,
+        "minTestPercent": 50,
+        "confidence": "official",
+        "notes": "Merit Score = 40% of HSC Part I (or O Level or equivalent) + 60% of the entry test. You need 50% on the test to qualify. Ties are broken by the test score."
+      },
+      "eligibility": {
+        "minSsc": null,
+        "minHssc": 60,
+        "confidence": "official",
+        "groups": "BE and BS Computer Science need 60% in HSC (57% in HSC-I is allowed to apply). Other BS programmes need 50%."
+      },
+      "deadlines": [
+        {
+          "label": "2027 cycle",
+          "date": null,
+          "note": "Not announced. In 2026 the entry tests were 12 to 15 Jun and 6 to 8 Jul.",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null,
+        "confidence": "official"
+      },
+      "howToApply": [
+        "Fill in the online form at ugadmissions.neduet.edu.pk",
+        "Print the transaction slip and pay at the bank",
+        "Download the admit card",
+        "Take the computer-based entry test",
+        "Check the provisional call lists"
+      ],
+      "documents": [],
+      "portal": "https://ugadmissions.neduet.edu.pk",
+      "programs": [],
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf",
+        "https://www.neduet.edu.pk/admission"
+      ]
+    },
+    {
+      "id": "pu",
+      "name": "Punjab University",
+      "fullName": "University of the Punjab",
+      "city": "Lahore",
+      "sector": "public",
+      "admissionType": "pu-basic",
+      "formula": {
+        "type": "pu-basic",
+        "expression": "(matricObtained/4 + fscObtained + additional) / (matricTotal/4 + fscTotal) x academicWeight, + test share where applicable",
+        "academicWeight": "100 for most BS programmes. 70 where an entry test applies, so the test would be 30 (that last part is inferred)",
+        "additionalMarks": {
+          "hafizEQuran": 20
+        },
+        "confidence": "official",
+        "notes": "The basic criterion is official. Test-based programmes (engineering and computing, using the PU entry test or ECAT/NET) use 70% academic weight, and a 30% test share is inferred. Each late year deducts 2 marks, up to 5 years."
+      },
+      "eligibility": {
+        "minSsc": null,
+        "minHssc": 45,
+        "confidence": "third-party",
+        "notes": "Most BS programmes; Pharmacy needs 60%."
+      },
+      "deadlines": [
+        {
+          "label": "Fall 2027 cycle",
+          "date": null,
+          "note": "Not announced. PU admissions usually open around July and August.",
+          "confidence": "third-party"
+        }
+      ],
+      "fees": {
+        "application": null
+      },
+      "howToApply": [
+        "Take the PU entry test if your programme needs one",
+        "Apply online at admissions.pu.edu.pk",
+        "Pay the processing fee",
+        "Check the merit lists on the portal"
+      ],
+      "documents": [],
+      "portal": "https://admissions.pu.edu.pk",
+      "programs": [
+        {
+          "name": "BS Computer Science (Old Campus)",
+          "field": "computing",
+          "lastClosingMerit": 86.02,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Computer Science (New Campus)",
+          "field": "computing",
+          "lastClosingMerit": 83.33,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Data Science (Old Campus)",
+          "field": "computing",
+          "lastClosingMerit": 86.1,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Software Engineering (Old Campus)",
+          "field": "computing",
+          "lastClosingMerit": 83.55,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Software Engineering (New Campus)",
+          "field": "computing",
+          "lastClosingMerit": 80.35,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "B.Sc Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 76.691,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "Chemical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 72.885,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BBA (Institute of Business Administration)",
+          "field": "business",
+          "lastClosingMerit": 81.79,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BBIT",
+          "field": "business",
+          "lastClosingMerit": 81.829,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Accounting & Finance (Hailey College)",
+          "field": "business",
+          "lastClosingMerit": 78.45,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Physics",
+          "field": "sciences",
+          "lastClosingMerit": 76.37,
+          "meritYear": 2025,
+          "confidence": "official"
+        },
+        {
+          "name": "BS Mathematics with Computer Science",
+          "field": "sciences",
+          "lastClosingMerit": 72.9,
+          "meritYear": 2025,
+          "confidence": "official"
+        }
+      ],
+      "sources": [
+        "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf",
+        "https://pu.edu.pk/regulations/contents/admission-criteria.html"
+      ]
+    },
+    {
+      "id": "air",
+      "name": "Air University",
+      "fullName": "Air University Islamabad",
+      "city": "Islamabad, Kamra, Multan, Kharian, Karachi",
+      "sector": "public",
+      "admissionType": "formula",
+      "formulaByGroup": {
+        "engineering": {
+          "ssc": 0.1,
+          "hssc": 0.5,
+          "test": 0.4,
+          "minHssc": 60
+        },
+        "computing": {
+          "ssc": 0.15,
+          "hssc": 0.35,
+          "test": 0.5,
+          "minHssc": 50
+        },
+        "business": {
+          "ssc": 0.15,
+          "hssc": 0.35,
+          "test": 0.5,
+          "minHssc": 50
+        }
+      },
+      "formula": {
+        "testName": "AU-CBT (or NAT/USAT/ECAT with at least 50)",
+        "testTotal": 100,
+        "confidence": "official",
+        "notes": "Engineering: Matric 10, FSc 50, test 40. Non-engineering: Matric 15, FSc 35, test 50. 59.9% is NOT rounded up to 60%."
+      },
+      "deadlines": [
+        {
+          "label": "Spring 2027 first merit list",
+          "date": "2026-12-21",
+          "confidence": "official"
+        },
+        {
+          "label": "Spring 2027 classes begin",
+          "date": "2027-01-25",
+          "confidence": "official"
+        },
+        {
+          "label": "Fall 2027 cycle",
+          "date": null,
+          "note": "Not announced. Fall admissions usually open in March.",
+          "confidence": "official"
+        }
+      ],
+      "fees": {
+        "application": null
+      },
+      "howToApply": [
+        "Apply on your campus portal",
+        "Pay the processing fee",
+        "Take the AU-CBT, or submit a valid NAT, USAT or ECAT score",
+        "Check the merit lists"
+      ],
+      "documents": [],
+      "portal": "https://portals.au.edu.pk/admissions",
+      "programs": [
+        {
+          "name": "BS Cyber Security",
+          "field": "computing",
+          "lastClosingMerit": 82.18,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 79.65,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 79.65,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Data Science",
+          "field": "computing",
+          "lastClosingMerit": 79.27,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 79.16,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Cyber Forensics & Security",
+          "field": "computing",
+          "lastClosingMerit": 78.13,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "BS Information Technology",
+          "field": "computing",
+          "lastClosingMerit": 72.77,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Software Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 75.68,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Mechatronics Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 71.81,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Computer Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 70.83,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Biomedical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 70.75,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Mechanical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 70.43,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Electrical Engineering (Electronics)",
+          "field": "engineering",
+          "lastClosingMerit": 69.1,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        },
+        {
+          "name": "B. Electrical Engineering (Power)",
+          "field": "engineering",
+          "lastClosingMerit": 68.11,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://www.au.edu.pk/pdf/Fall_2026_CS_Engg_Closing_Updated.pdf",
+          "campus": "Islamabad"
+        }
+      ],
+      "sources": [
+        "https://webdata.au.edu.pk/Pages/Admission/eligibility_criteria.aspx",
+        "https://webdata.au.edu.pk/Pages/Admission/prepare_adm_test.aspx",
+        "https://webdata.au.edu.pk/Pages/Admission/admission_schedule.aspx"
+      ],
+      "closingMeritNote": "Official Fall 2026 first merit list closing. Later lists usually close lower."
+    }
+  ],
+  "mdcat": {
+    "id": "mdcat",
+    "name": "MDCAT: public medical and dental colleges",
+    "admissionType": "formula",
+    "formula": {
+      "ssc": 0.1,
+      "hssc": 0.4,
+      "test": 0.5,
+      "testName": "MDCAT",
+      "testTotal": 200,
+      "confidence": "official",
+      "expression": "(Matric obtained/total x 1100 x 0.10) + (FSc obtained/total x 1100 x 0.40) + (MDCAT obtained/total x 1100 x 0.50), then / 1100 x 100, rounded to 4 decimals",
+      "notes": "UHS (Punjab) applies PMDC regulations. O Level and A Level use IBCC equivalence, and SAT II can replace the test. Whether the MDCAT total is 200 or 180 is disputed, so let the user edit it."
+    },
+    "eligibility": {
+      "minHssc": 60,
+      "notes": "Punjab MBBS/BDS 2026-27 requires 60% in FSc Pre-Medical (third-party report)",
+      "confidence": "third-party"
+    },
+    "closingMerits": [
+      {
+        "college": "King Edward Medical University (KEMU)",
+        "city": "Lahore",
+        "lastClosingMerit": 94.8677,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Allama Iqbal Medical College (AIMC)",
+        "city": "Lahore",
+        "lastClosingMerit": 94.453,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Services Institute of Medical Sciences (SIMS)",
+        "city": "Lahore",
+        "lastClosingMerit": 94.2273,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Nishtar Medical University",
+        "city": "Multan",
+        "lastClosingMerit": 94.1455,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Ameer-ud-Din Medical College",
+        "city": "Lahore",
+        "lastClosingMerit": 94.0061,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Rawalpindi Medical University",
+        "city": "Rawalpindi",
+        "lastClosingMerit": 93.9263,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Fatima Jinnah Medical University (women)",
+        "city": "Lahore",
+        "lastClosingMerit": 93.8136,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Faisalabad Medical University",
+        "city": "Faisalabad",
+        "lastClosingMerit": 93.7924,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Quaid-e-Azam Medical College",
+        "city": "Bahawalpur",
+        "lastClosingMerit": 93.7182,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Gujranwala Medical College",
+        "city": "Gujranwala",
+        "lastClosingMerit": 93.6742,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Sahiwal Medical College",
+        "city": "Sahiwal",
+        "lastClosingMerit": 93.6606,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Khawaja Muhammad Safdar Medical College",
+        "city": "Sialkot",
+        "lastClosingMerit": 93.6273,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      },
+      {
+        "college": "Nawaz Sharif Medical College",
+        "city": "Gujrat",
+        "lastClosingMerit": 93.6015,
+        "meritYear": 2026,
+        "session": "2025-26",
+        "confidence": "third-party",
+        "source": "https://www.pakadmissions.com/med-merit/punjab"
+      }
+    ],
+    "closingMeritNote": "Punjab public colleges, 2025-26 session, final list. A prep site's figures (KEMU and AIMC match UHS news reports).",
+    "sources": [
+      "https://www.uhs.edu.pk/downloads/CalcAggregatePerctg.pdf",
+      "https://uhs.edu.pk/mcat/aggregate.pdf"
+    ]
+  },
+  "gaps": [
+    "No closing merits for PIEAS or NED. LUMS and IBA are holistic, so they have none.",
+    "Most closing merits are prep-site estimates (third-party). Only Punjab University 2025 and Air University 2026 are official.",
+    "COMSATS formula (third-party), GIKI 85/15 reading (inferred), PU test share (inferred)",
+    "Test total marks for NUST NET, FAST and GIKI. Several application fees"
+  ]
+}

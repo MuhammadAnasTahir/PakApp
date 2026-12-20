@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef7f1;
+  --color-brand-100: #d6ecdd;
+  --color-brand-200: #acd8bb;
+  --color-brand-500: #158a4c;
+  --color-brand-600: #0e7340;
+  --color-brand-700: #0b5d33;
+  --color-brand-800: #094a29;
+  --color-brand-900: #07391f;
+
+  --color-ink: #17211c;
+  --color-body: #47534d;
+  --color-muted: #6b7671;
+  --color-line: #e2e7e4;
+  --color-canvas: #f6f8f7;
+
+  --color-safe: #0e7340;
+  --color-safe-bg: #e6f4ec;
+  --color-target: #8a5a00;
+  --color-target-bg: #fdf3dc;
+  --color-reach: #b42318;
+  --color-reach-bg: #fdecea;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

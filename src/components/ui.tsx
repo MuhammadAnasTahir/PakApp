@@ -1,0 +1,105 @@
+import { useState, type ReactNode, type InputHTMLAttributes } from 'react'
+import { CaretDown } from '@phosphor-icons/react'
+import type { Badge, Confidence } from '../lib/merit'
+
+export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`rounded-xl border border-line bg-white ${className}`}>{children}</div>
+}
+
+export function Button({
+  children, onClick, variant = 'primary', type = 'button', className = '', disabled,
+}: {
+  children: ReactNode; onClick?: () => void; variant?: 'primary' | 'secondary' | 'ghost'; type?: 'button' | 'submit'; className?: string; disabled?: boolean
+}) {
+  const styles = {
+    primary: 'bg-brand-700 text-white hover:bg-brand-800 shadow-[0_1px_2px_rgba(9,74,41,0.25)]',
+    secondary: 'bg-white text-ink border border-line hover:border-brand-200 hover:bg-brand-50',
+    ghost: 'text-brand-700 hover:bg-brand-50',
+  }[variant]
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={`inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-[15px] font-semibold transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${styles} ${className}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function Field({ label, hint, children, htmlFor }: { label: string; hint?: string; children: ReactNode; htmlFor?: string }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={htmlFor} className="text-sm font-semibold text-ink">{label}</label>
+      {children}
+      {hint && <p className="text-[13px] text-muted">{hint}</p>}
+    </div>
+  )
+}
+
+export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <input
+      {...props}
+      className={`h-11 w-full rounded-lg border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-[#8a948f] transition-colors hover:border-[#c9d1cd] focus:border-brand-600 focus:outline-none focus:ring-3 focus:ring-brand-100 ${props.className ?? ''}`}
+    />
+  )
+}
+
+export function Select({ value, onChange, children, id, ariaLabel }: { value: string; onChange: (v: string) => void; children: ReactNode; id?: string; ariaLabel?: string }) {
+  return (
+    <div className="relative">
+      <select
+        id={id}
+        aria-label={ariaLabel}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-11 w-full appearance-none rounded-lg border border-line bg-white pl-3.5 pr-8 text-[15px] text-ink transition-colors hover:border-[#c9d1cd] focus:border-brand-600 focus:outline-none focus:ring-3 focus:ring-brand-100"
+      >
+        {children}
+      </select>
+      <CaretDown size={14} weight="bold" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
+    </div>
+  )
+}
+
+const badgeStyles: Record<Badge, { label: string; cls: string }> = {
+  safe: { label: 'Safe', cls: 'bg-safe-bg text-safe' },
+  target: { label: 'Target', cls: 'bg-target-bg text-target' },
+  reach: { label: 'Reach', cls: 'bg-reach-bg text-reach' },
+  ineligible: { label: 'Not eligible', cls: 'bg-[#eef0ef] text-muted' },
+  none: { label: 'No cutoff yet', cls: 'bg-[#eef0ef] text-muted' },
+}
+
+export function ChanceBadge({ badge }: { badge: Badge }) {
+  const b = badgeStyles[badge]
+  return <span className={`inline-flex h-6 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold ${b.cls}`}>{b.label}</span>
+}
+
+export function SourceTag({ year }: { confidence?: Confidence; year?: number | null }) {
+  return year ? <span className="text-[13px] text-muted">{year} list</span> : null
+}
+
+/** An institution's logo on a white tile, with a text monogram if the image is missing. */
+export function LogoTile({ src, short, size = 44 }: { src?: string; short: string; size?: number }) {
+  const [broken, setBroken] = useState(!src)
+  return (
+    <span style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white">
+      {broken ? (
+        <span className="text-[12px] font-bold text-brand-700">{short}</span>
+      ) : (
+        <img src={src} alt="" width={size} height={size} loading="lazy" onError={() => setBroken(true)} className="size-full object-contain p-1" />
+      )}
+    </span>
+  )
+}
+
+export function SectionTitle({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="mb-5">
+      <h2 className="text-xl font-bold tracking-tight text-ink">{title}</h2>
+      {sub && <p className="mt-1 max-w-[65ch] text-[15px] text-body">{sub}</p>}
+    </div>
+  )
+}

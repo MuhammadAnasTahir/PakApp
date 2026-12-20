@@ -1,0 +1,269 @@
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
+import { BookOpenText, Certificate, Check, ArrowRight, FloppyDisk } from '@phosphor-icons/react'
+import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track } from '../lib/merit'
+import { Card, Field, Input, Select, Button } from './ui'
+import { ResultUpload, type Extracted } from './ResultUpload'
+
+const tracks: { id: Track; title: string; body: string; icon: typeof BookOpenText }[] = [
+  { id: 'fsc', title: 'Matric and FSc', body: 'Board results out of 1100, or FSc Part 1 if Part 2 is not out yet.', icon: BookOpenText },
+  { id: 'alevel', title: 'O and A Levels', body: 'Cambridge grades, converted to marks with the IBCC equivalence.', icon: Certificate },
+]
+
+const groups: { id: Group; label: string }[] = [
+  { id: 'pre-engineering', label: 'Pre-Engineering' },
+  { id: 'pre-medical', label: 'Pre-Medical' },
+  { id: 'ics', label: 'ICS (Computer Science)' },
+  { id: 'commerce', label: 'Commerce' },
+  { id: 'humanities', label: 'Humanities' },
+]
+
+const fieldOptions: { id: FieldT; label: string }[] = [
+  { id: 'computing', label: 'Computing' },
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'business', label: 'Business' },
+  { id: 'sciences', label: 'Sciences' },
+]
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <Card className="p-5 sm:p-7">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="flex size-7 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700">{n}</span>
+        <h2 className="text-lg font-bold tracking-tight">{title}</h2>
+      </div>
+      {children}
+    </Card>
+  )
+}
+
+export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: Profile; setProfile: (p: Profile) => void; onDone: () => void; onSave: () => void }) {
+  const reduce = useReducedMotion()
+  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setProfile({ ...profile, [k]: v })
+  const a = academics(profile)
+
+  function fromCard(target: 'matric' | 'fsc' | 'olevel' | 'alevel', d: Extracted) {
+    const next = { ...profile }
+    if (d.name && !next.name) next.name = d.name
+    if (target === 'matric' && d.obtained) { next.matricObtained = String(d.obtained); if (d.total) next.matricTotal = String(d.total) }
+    if (target === 'fsc' && d.obtained) { next.fscObtained = String(d.obtained); if (d.total) next.fscTotal = String(d.total) }
+    if (target === 'olevel' && d.grades) next.oGrades = [...d.grades, ...Array(8).fill('')].slice(0, 8)
+    if (target === 'alevel' && d.grades) next.aGrades = [...d.grades, ...Array(3).fill('')].slice(0, 3)
+    setProfile(next)
+  }
+
+  const ready = a.ssc !== null && a.hssc !== null
+
+  return (
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="flex flex-col gap-6">
+        <Step n={1} title="Which system did you study in?">
+          <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Education system">
+            {tracks.map((t) => {
+              const on = profile.track === t.id
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => set('track', t.id)}
+                  className={`relative flex items-start gap-4 rounded-xl border p-4 text-left transition-[border-color,background-color,box-shadow] ${on ? 'border-brand-600 bg-brand-50 shadow-[0_0_0_1px_var(--color-brand-600)]' : 'border-line bg-white hover:border-brand-200'}`}
+                >
+                  <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${on ? 'bg-brand-700 text-white' : 'bg-canvas text-brand-700'}`}>
+                    <t.icon size={22} />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-ink">{t.title}</span>
+                    <span className="mt-0.5 block text-[14px] leading-snug text-body">{t.body}</span>
+                  </span>
+                  {on && <Check size={18} weight="bold" className="absolute right-4 top-4 text-brand-700" />}
+                </button>
+              )
+            })}
+          </div>
+        </Step>
+
+        <AnimatePresence initial={false}>
+          {profile.track && (
+            <motion.div
+              key={profile.track}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-6"
+            >
+              <Step n={2} title="Upload your result cards">
+                <p className="-mt-2 mb-5 max-w-[60ch] text-[15px] text-body">
+                  Take a clear photo of each card. PakApp reads the marks and fills in the form, and you check them before anything is saved.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {profile.track === 'fsc' ? (
+                    <>
+                      <ResultUpload title="Matric result card" kind="matric" onExtract={(d) => fromCard('matric', d)} />
+                      <ResultUpload title="FSc result card" kind="fsc" onExtract={(d) => fromCard('fsc', d)} />
+                    </>
+                  ) : (
+                    <>
+                      <ResultUpload title="O Level statement of results" kind="olevel" onExtract={(d) => fromCard('olevel', d)} />
+                      <ResultUpload title="A Level statement of results" kind="alevel" onExtract={(d) => fromCard('alevel', d)} />
+                    </>
+                  )}
+                </div>
+              </Step>
+
+              <Step n={3} title="Your details and marks">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Full name" htmlFor="name">
+                    <Input id="name" autoComplete="name" value={profile.name} onChange={(e) => set('name', e.target.value)} placeholder="As written on your result card" />
+                  </Field>
+                  <Field label="City" htmlFor="city">
+                    <Input id="city" autoComplete="address-level2" value={profile.city} onChange={(e) => set('city', e.target.value)} placeholder="e.g. Multan" />
+                  </Field>
+                  <Field label="FSc group" htmlFor="group">
+                    <Select id="group" value={profile.group} onChange={(v) => set('group', v as Group)}>
+                      {groups.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
+                    </Select>
+                  </Field>
+                  <div className="hidden sm:block" />
+
+                  {profile.track === 'fsc' ? (
+                    <>
+                      <Field label="Matric marks" hint="Obtained out of total">
+                        <div className="flex items-center gap-2">
+                          <Input aria-label="Matric marks obtained" type="number" inputMode="numeric" value={profile.matricObtained} onChange={(e) => set('matricObtained', e.target.value)} placeholder="1012" />
+                          <span className="text-muted">/</span>
+                          <Input aria-label="Matric total marks" type="number" inputMode="numeric" value={profile.matricTotal} onChange={(e) => set('matricTotal', e.target.value)} />
+                        </div>
+                      </Field>
+                      <Field label="FSc marks" hint="Use Part 1 marks out of 550 if Part 2 is not out">
+                        <div className="flex items-center gap-2">
+                          <Input aria-label="FSc marks obtained" type="number" inputMode="numeric" value={profile.fscObtained} onChange={(e) => set('fscObtained', e.target.value)} placeholder="938" />
+                          <span className="text-muted">/</span>
+                          <Input aria-label="FSc total marks" type="number" inputMode="numeric" value={profile.fscTotal} onChange={(e) => set('fscTotal', e.target.value)} />
+                        </div>
+                      </Field>
+                    </>
+                  ) : (
+                    <>
+                      <div className="sm:col-span-2">
+                        <Field label="O Level grades" hint="Your best 8 subjects, as IBCC counts them">
+                          <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
+                            {profile.oGrades.map((g, i) => (
+                              <Select key={i} ariaLabel={`O Level subject ${i + 1} grade`} value={g} onChange={(v) => set('oGrades', profile.oGrades.map((x, j) => (j === i ? v : x)))}>
+                                <option value="">-</option>
+                                {GRADES.map((gr) => <option key={gr} value={gr}>{gr}</option>)}
+                              </Select>
+                            ))}
+                          </div>
+                        </Field>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <Field label="A Level grades" hint="3 subjects. Predicted grades are fine for now">
+                          <div className="grid max-w-[260px] grid-cols-3 gap-2">
+                            {profile.aGrades.map((g, i) => (
+                              <Select key={i} ariaLabel={`A Level subject ${i + 1} grade`} value={g} onChange={(v) => set('aGrades', profile.aGrades.map((x, j) => (j === i ? v : x)))}>
+                                <option value="">-</option>
+                                {GRADES.map((gr) => <option key={gr} value={gr}>{gr}</option>)}
+                              </Select>
+                            ))}
+                          </div>
+                        </Field>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </Step>
+
+              <Step n={4} title="Entry tests">
+                <p className="-mt-2 mb-5 max-w-[62ch] text-[15px] text-body">
+                  Each university sets its own test. Enter the score you got, or the one you expect, as a percentage. Leave a test empty and PakApp shows the score you need on it instead. LUMS and IBA hold their own tests and decide by overall review, so they have no box here.
+                </p>
+                <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                  {TESTS.map((t) => (
+                    <Field key={t.id} label={t.name} htmlFor={`test-${t.id}`}>
+                      <div className="relative">
+                        <Input id={`test-${t.id}`} type="number" inputMode="decimal" min={0} max={100} value={profile.tests?.[t.id] ?? ''} onChange={(e) => set('tests', { ...profile.tests, [t.id]: e.target.value })} placeholder="Not taken yet" className="pr-9" />
+                        <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted">%</span>
+                      </div>
+                    </Field>
+                  ))}
+                </div>
+                {profile.track === 'alevel' && (
+                  <div className="mt-6 border-t border-line pt-5">
+                    <h3 className="text-[15px] font-semibold text-ink">SAT or ACT</h3>
+                    <p className="mt-1 max-w-[62ch] text-[14px] text-body">NUST and FAST accept these in place of their own test. LUMS also asks for one for science and engineering.</p>
+                    <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                      <Field label="SAT score" hint="Out of 1600" htmlFor="sat">
+                        <Input id="sat" type="number" inputMode="numeric" min={400} max={1600} value={profile.satScore} onChange={(e) => set('satScore', e.target.value)} placeholder="1350" />
+                      </Field>
+                      <Field label="ACT score" hint="Out of 36" htmlFor="act">
+                        <Input id="act" type="number" inputMode="numeric" min={1} max={36} value={profile.actScore} onChange={(e) => set('actScore', e.target.value)} placeholder="29" />
+                      </Field>
+                    </div>
+                  </div>
+                )}
+              </Step>
+
+              <Step n={5} title="Your interests">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Fields you're interested in">
+                    <div className="flex flex-wrap gap-2">
+                      {fieldOptions.map((f) => {
+                        const on = profile.fields.includes(f.id)
+                        return (
+                          <button
+                            key={f.id}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => set('fields', on ? profile.fields.filter((x) => x !== f.id) : [...profile.fields, f.id])}
+                            className={`h-9 rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? 'border-brand-600 bg-brand-700 text-white' : 'border-line bg-white text-body hover:border-brand-200'}`}
+                          >
+                            {f.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </Field>
+                  <label className="flex items-center gap-2.5 text-[15px] text-body sm:col-span-2">
+                    <input type="checkbox" checked={profile.hafiz} onChange={(e) => set('hafiz', e.target.checked)} className="size-4 accent-brand-700" />
+                    I am a Hafiz-e-Quran (Punjab University adds 20 marks)
+                  </label>
+                </div>
+              </Step>
+
+              <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
+                {!ready && <p className="text-[14px] text-muted">Add your marks in step 3 to save.</p>}
+                <Button disabled={!ready} onClick={onSave}>
+                  <FloppyDisk size={18} /> Save my profile
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <aside className="lg:sticky lg:top-24 lg:self-start">
+        <Card className="p-5">
+          <h3 className="text-[15px] font-semibold text-ink">Your academic record</h3>
+          <dl className="mt-4 grid grid-cols-2 gap-4">
+            <div>
+              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'O Level equivalent' : 'Matric'}</dt>
+              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.ssc !== null ? `${a.ssc.toFixed(1)}%` : '-'}</dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'A Level equivalent' : 'FSc'}</dt>
+              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.hssc !== null ? `${a.hssc.toFixed(1)}%` : '-'}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-[13px] leading-relaxed text-muted">
+            Saved on this device only. Nothing is sent anywhere except the photo you choose to upload.
+          </p>
+          <Button className="mt-5 w-full" disabled={!ready} onClick={onDone}>
+            See my universities <ArrowRight size={16} weight="bold" />
+          </Button>
+        </Card>
+      </aside>
+    </div>
+  )
+}

@@ -1,0 +1,290 @@
+import raw from '../data/universities.json'
+
+export type Track = 'fsc' | 'alevel'
+export type Group = 'pre-engineering' | 'pre-medical' | 'ics' | 'commerce' | 'humanities'
+export type Field = 'computing' | 'engineering' | 'business' | 'sciences' | 'other'
+export type Badge = 'safe' | 'target' | 'reach' | 'ineligible' | 'none'
+export type Confidence = 'official' | 'third-party' | 'inferred'
+
+export interface Profile {
+  track: Track | null
+  name: string
+  city: string
+  group: Group
+  matricObtained: string
+  matricTotal: string
+  fscObtained: string
+  fscTotal: string
+  fscPart1Only: boolean
+  oGrades: string[]
+  aGrades: string[]
+  testPercent: string
+  tests: Partial<Record<TestId, string>>
+  satScore: string
+  actScore: string
+  mdcatScore: string
+  mdcatTotal: string
+  fields: Field[]
+  hafiz: boolean
+}
+
+export const emptyProfile: Profile = {
+  track: null,
+  name: '',
+  city: '',
+  group: 'pre-engineering',
+  matricObtained: '',
+  matricTotal: '1100',
+  fscObtained: '',
+  fscTotal: '1100',
+  fscPart1Only: false,
+  oGrades: Array(8).fill(''),
+  aGrades: Array(3).fill(''),
+  testPercent: '',
+  tests: {},
+  satScore: '',
+  actScore: '',
+  mdcatScore: '',
+  mdcatTotal: '200',
+  fields: ['computing', 'engineering'],
+  hafiz: false,
+}
+
+export const sampleProfile: Profile = {
+  ...emptyProfile,
+  track: 'fsc',
+  name: 'Ali',
+  city: 'Rawalpindi',
+  group: 'pre-engineering',
+  matricObtained: '1012',
+  fscObtained: '935',
+  tests: { net: '72', giki: '72', nu: '72', pieas: '72', nat: '72', ned: '72', pu: '72', au: '72' },
+  fields: ['computing', 'engineering'],
+}
+
+export type TestId = 'net' | 'giki' | 'nu' | 'pieas' | 'nat' | 'ned' | 'pu' | 'au'
+
+/** The entry test each university uses. Scores are entered as a percentage. */
+export const TESTS: { id: TestId; name: string; short: string; uni: string }[] = [
+  { id: 'giki', name: 'GIKI Admission Test', short: 'GIKI test', uni: 'giki' },
+  { id: 'net', name: 'NUST Entry Test (NET)', short: 'NET', uni: 'nust' },
+  { id: 'nu', name: 'FAST NU Admission Test', short: 'NU test', uni: 'fast' },
+  { id: 'pieas', name: 'PIEAS Written Test', short: 'PIEAS test', uni: 'pieas' },
+  { id: 'nat', name: 'NTS NAT (for COMSATS)', short: 'NAT', uni: 'comsats' },
+  { id: 'ned', name: 'NED Entry Test', short: 'NED test', uni: 'ned' },
+  { id: 'pu', name: 'Punjab University Entry Test', short: 'PU test', uni: 'pu' },
+  { id: 'au', name: 'Air University Computer-Based Test', short: 'AU test', uni: 'air' },
+]
+
+/** Universities that accept SAT or ACT in place of their own test. */
+const SAT_UNIS = ['nust', 'fast']
+
+export function testFor(u: University) {
+  return TESTS.find((t) => t.uni === u.id) ?? null
+}
+
+/** The test percentage to use for a university, and where it came from. */
+export function testScore(u: University, p: Profile): { value: number | null; via: string | null } {
+  const t = testFor(u)
+  const own = t ? num(p.tests?.[t.id] ?? '') : null
+  if (own !== null) return { value: own, via: t!.short }
+  if (p.track === 'alevel' && SAT_UNIS.includes(u.id)) {
+    const sat = num(p.satScore), act = num(p.actScore)
+    if (sat !== null) return { value: (sat / 1600) * 100, via: 'SAT' }
+    if (act !== null) return { value: (act / 36) * 100, via: 'ACT' }
+  }
+  return { value: null, via: t?.short ?? null }
+}
+
+interface Weights { ssc: number; hssc: number; test: number; minSsc?: number | null; minHssc?: number | null }
+
+export interface Program {
+  name: string
+  field: Field
+  lastClosingMerit: number | null
+  meritYear: number | null
+  confidence: Confidence
+  source?: string
+  campus?: string
+  range?: number[]
+}
+
+export interface Deadline {
+  label: string
+  date: string | null
+  endDate?: string
+  time?: string
+  approx?: boolean
+  note?: string
+  confidence: Confidence
+}
+
+export interface University {
+  id: string
+  name: string
+  fullName: string
+  city: string
+  sector: string
+  admissionType: 'formula' | 'holistic' | 'pu-basic'
+  formula?: Partial<Weights> & { testName?: string; testTotal?: number | null; confidence?: Confidence; notes?: string; minTestPercent?: number }
+  formulaByGroup?: Record<string, Weights>
+  eligibility?: { minSsc?: number | null; minHssc?: number | null; confidence?: Confidence; groups?: string }
+  holistic?: { criteria: string[]; minimums: string | null; tests: string; confidence: Confidence }
+  deadlines: Deadline[]
+  fees: Record<string, number | string | null | undefined>
+  howToApply: string[]
+  documents: string[]
+  portal: string
+  programs: Program[]
+  closingMeritNote?: string
+}
+
+export interface MedicalCollege {
+  college: string
+  city: string
+  lastClosingMerit: number
+  meritYear: number
+  session: string
+  confidence: Confidence
+  source: string
+}
+
+export const universities = raw.universities as unknown as University[]
+export const mdcat = raw.mdcat as unknown as {
+  formula: Weights & { testTotal: number; notes: string }
+  eligibility: { minHssc: number }
+  closingMerits: MedicalCollege[]
+  closingMeritNote: string
+}
+const gradeToMarks = raw.ibcc.gradeToMarks as Record<string, number>
+export const GRADES = Object.keys(gradeToMarks)
+
+const num = (v: string) => {
+  const n = parseFloat(v)
+  return Number.isFinite(n) ? n : null
+}
+
+/** Matric (SSC) and FSc (HSSC) as percentages, using IBCC equivalence for O and A levels. */
+export function academics(p: Profile): { ssc: number | null; hssc: number | null; matricRaw?: [number, number]; fscRaw?: [number, number] } {
+  if (p.track === 'alevel') {
+    const o = p.oGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0)
+    const a = p.aGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0)
+    const ssc = o.length === 8 ? o.reduce((s, x) => s + x, 0) / 8 : null
+    const hssc = o.length === 8 && a.length === 3 ? (o.reduce((s, x) => s + x, 0) + a.reduce((s, x) => s + x, 0)) / 11 : null
+    return { ssc, hssc }
+  }
+  const mo = num(p.matricObtained), mt = num(p.matricTotal), fo = num(p.fscObtained), ft = num(p.fscTotal)
+  const ssc = mo !== null && mt ? (mo / mt) * 100 : null
+  const hssc = fo !== null && ft ? (fo / ft) * 100 : null
+  return {
+    ssc: ssc !== null && ssc <= 100 ? ssc : null,
+    hssc: hssc !== null && hssc <= 100 ? hssc : null,
+    matricRaw: mo !== null && mt ? [mo, mt] : undefined,
+    fscRaw: fo !== null && ft ? [fo, ft] : undefined,
+  }
+}
+
+export function weightsFor(u: University, field: Field): Weights | null {
+  if (u.admissionType === 'holistic') return null
+  if (u.formulaByGroup) {
+    const key = field === 'engineering' ? 'engineering' : field === 'business' ? 'business' : 'computing'
+    return u.formulaByGroup[key] ?? null
+  }
+  if (u.admissionType === 'pu-basic') {
+    const testBased = field === 'engineering' || field === 'computing'
+    return testBased ? { ssc: 0, hssc: 0.7, test: 0.3 } : { ssc: 0, hssc: 1, test: 0 }
+  }
+  const f = u.formula
+  if (!f || f.ssc === undefined || f.hssc === undefined || f.test === undefined) return null
+  return { ssc: f.ssc, hssc: f.hssc, test: f.test }
+}
+
+/** PU's academic share: (matric/4 + fsc + hafiz) / (matricTotal/4 + fscTotal). */
+function puAcademic(p: Profile): number | null {
+  const a = academics(p)
+  if (p.track === 'alevel') {
+    if (a.ssc === null || a.hssc === null) return null
+    return (a.ssc / 4 + a.hssc) / 1.25
+  }
+  if (!a.matricRaw || !a.fscRaw) return null
+  const [mo, mt] = a.matricRaw
+  const [fo, ft] = a.fscRaw
+  return ((mo / 4 + fo + (p.hafiz ? 20 : 0)) / (mt / 4 + ft)) * 100
+}
+
+export interface Result {
+  aggregate: number | null
+  badge: Badge
+  needOnTest: number | null
+  reason?: string
+}
+
+function badgeFor(agg: number, closing: number): Badge {
+  if (agg >= closing + 2) return 'safe'
+  if (agg <= closing - 2) return 'reach'
+  return 'target'
+}
+
+function groupAllows(group: Group, field: Field): boolean {
+  if (field === 'engineering') return group === 'pre-engineering' || group === 'ics'
+  if (field === 'computing') return group !== 'humanities'
+  return true
+}
+
+export function evaluate(u: University, prog: Program, p: Profile): Result {
+  const a = academics(p)
+  const w = weightsFor(u, prog.field)
+  if (!w || a.hssc === null || (w.ssc > 0 && a.ssc === null)) return { aggregate: null, badge: 'none', needOnTest: null }
+
+  const minSsc = w.minSsc ?? u.eligibility?.minSsc ?? null
+  const minHssc = w.minHssc ?? u.eligibility?.minHssc ?? null
+  if (!groupAllows(p.group, prog.field)) return { aggregate: null, badge: 'ineligible', needOnTest: null, reason: 'Your FSc group does not qualify for this programme.' }
+  if (minSsc !== null && a.ssc !== null && a.ssc < minSsc) return { aggregate: null, badge: 'ineligible', needOnTest: null, reason: `Needs at least ${minSsc}% in matric.` }
+  if (minHssc !== null && a.hssc < minHssc) return { aggregate: null, badge: 'ineligible', needOnTest: null, reason: `Needs at least ${minHssc}% in FSc.` }
+
+  const academicPart = u.admissionType === 'pu-basic'
+    ? (puAcademic(p) ?? 0) * w.hssc
+    : (a.ssc ?? 0) * w.ssc + a.hssc * w.hssc
+  const test = testScore(u, p).value
+  const closing = prog.lastClosingMerit
+
+  let needOnTest: number | null = null
+  if (closing !== null && w.test > 0) needOnTest = (closing - academicPart) / w.test
+
+  if (w.test > 0 && test === null) return { aggregate: null, badge: 'none', needOnTest }
+  const aggregate = academicPart + (test ?? 0) * w.test
+  const minTest = u.formula?.minTestPercent
+  if (minTest && test !== null && test < minTest) return { aggregate, badge: 'ineligible', needOnTest, reason: `Needs at least ${minTest}% on the entry test.` }
+  return { aggregate, badge: closing === null ? 'none' : badgeFor(aggregate, closing), needOnTest }
+}
+
+/** Aggregate for universities that publish no closing merit (PIEAS, NED). */
+export function evaluateGeneric(u: University, field: Field, p: Profile): number | null {
+  const a = academics(p)
+  const w = weightsFor(u, field)
+  const t = testScore(u, p).value
+  if (!w || a.hssc === null || t === null || (w.ssc > 0 && a.ssc === null)) return null
+  return (a.ssc ?? 0) * w.ssc + a.hssc * w.hssc + t * w.test
+}
+
+export function evaluateMdcat(p: Profile): { aggregate: number | null; academicPart: number | null } {
+  const a = academics(p)
+  const s = num(p.mdcatScore), t = num(p.mdcatTotal)
+  if (a.ssc === null || a.hssc === null) return { aggregate: null, academicPart: null }
+  const academicPart = a.ssc * 0.1 + a.hssc * 0.4
+  if (s === null || !t) return { aggregate: null, academicPart }
+  return { aggregate: Math.round((academicPart + (s / t) * 100 * 0.5) * 10000) / 10000, academicPart }
+}
+
+export function mdcatBadge(agg: number, closing: number): Badge {
+  if (agg >= closing + 1) return 'safe'
+  if (agg <= closing - 1) return 'reach'
+  return 'target'
+}
+
+export const fmt = (n: number | null | undefined, d = 2) => (n === null || n === undefined ? 'Not published' : n.toFixed(d))
+
+export function profileComplete(p: Profile) {
+  const a = academics(p)
+  return a.ssc !== null && a.hssc !== null
+}
