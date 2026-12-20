@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { BookOpenText, Certificate, Check, ArrowRight, FloppyDisk } from '@phosphor-icons/react'
-import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track, testModes } from '../lib/merit'
+import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track, testModes, ibccBreakdown, IBCC_YEARS } from '../lib/merit'
 import { Card, Field, Input, Select, Button } from './ui'
 import { ResultUpload, type Extracted } from './ResultUpload'
 import { CountUp } from './motion'
@@ -37,11 +37,37 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   )
 }
 
+/** Subjects read from certificates, each with its exam year and IBCC marks. */
+function CertSubjects({ title, level, rows, counted, onManual }: { title: string; level: 'O' | 'A'; rows: { subject: string; grade: string; year?: number | null; marks: number }[]; counted: number; onManual: () => void }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-sm font-semibold text-ink">{title}, from your {level === 'O' ? 'O Level' : 'A Level'} certificates</p>
+        <button type="button" onClick={onManual} className="shrink-0 text-[13px] font-semibold text-brand-700 hover:underline">Edit by hand</button>
+      </div>
+      <table className="mt-2 w-full text-[14px]">
+        <thead><tr className="text-left text-[12px] text-muted"><th className="py-1.5 font-medium">Subject</th><th className="py-1.5 font-medium">Year</th><th className="py-1.5 font-medium">Grade</th><th className="py-1.5 text-right font-medium">Marks</th></tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className={`border-t border-line ${i < counted ? 'text-ink' : 'text-muted'}`}>
+              <td className="py-1.5 pr-2">{r.subject || 'Subject ' + (i + 1)}{i >= counted && <span className="ml-2 text-[12px]">Not counted</span>}</td>
+              <td className="py-1.5 pr-2 tabular-nums">{r.year ?? '-'}</td>
+              <td className="py-1.5 pr-2 font-semibold">{r.grade}</td>
+              <td className="py-1.5 text-right tabular-nums">{r.marks}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: Profile; setProfile: (p: Profile | ((prev: Profile) => Profile)) => void; onDone: () => void; onSave: () => void }) {
   const reduce = useReducedMotion()
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setProfile({ ...profile, [k]: v })
   const a = academics(profile)
   const modes = testModes(profile)
+  const ibcc = ibccBreakdown(profile)
 
   function fromCard(target: 'matric' | 'fsc' | 'olevel' | 'alevel', d: Extracted) {
     setProfile((prev) => {
@@ -50,6 +76,8 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
     if (target === 'matric' && d.obtained) { next.matricObtained = String(d.obtained); if (d.total) next.matricTotal = String(d.total) }
     if (target === 'fsc' && d.obtained) { next.fscObtained = String(d.obtained); if (d.total) next.fscTotal = String(d.total) }
     if (target === 'olevel' && d.grades) next.oGrades = [...d.grades, ...Array(8).fill('')].slice(0, 8)
+    if (target === 'olevel' && d.subjects) next.oSubjects = d.subjects.map(({ subject, grade, year }) => ({ subject, grade, year }))
+    if (target === 'alevel' && d.subjects) next.aSubjects = d.subjects.map(({ subject, grade, year }) => ({ subject, grade, year }))
     if (target === 'alevel' && d.grades) next.aGrades = [...d.grades, ...Array(3).fill('')].slice(0, 3)
     if (target === 'alevel' && d.subjects) next.aBiology = d.subjects.some((x) => /biolog/i.test(x.subject))
     return next
@@ -152,6 +180,10 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                   ) : (
                     <>
                       <div className="sm:col-span-2">
+                        {profile.oSubjects?.length ? (
+                          <CertSubjects title="O Level subjects" level="O" rows={ibcc.o} counted={8} onManual={() => setProfile((prev) => ({ ...prev, oSubjects: undefined, oYear: prev.oYear || String(Math.max(...(prev.oSubjects ?? []).map((s) => s.year ?? 0)) || '') }))} />
+                        ) : (
+                        <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
                         <Field label="O Level grades" hint="Your best 8 subjects, as IBCC counts them">
                           <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
                             {profile.oGrades.map((g, i) => (
@@ -162,12 +194,25 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                             ))}
                           </div>
                         </Field>
+                        <Field label="Exam year" hint="IBCC's A* marks change by year" htmlFor="o-year">
+                          <Select id="o-year" value={profile.oYear ?? ''} onChange={(v) => set('oYear', v)}>
+                            <option value="">Not sure</option>
+                            <option value="2020">2020 or earlier</option>
+                            {IBCC_YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+                          </Select>
+                        </Field>
+                        </div>
+                        )}
                         <label className="mt-3 flex items-center gap-2.5 text-[15px] text-body">
                           <input type="checkbox" checked={!!profile.aBiology} onChange={(e) => set('aBiology', e.target.checked)} className="size-4 accent-brand-700" />
                           Biology is one of my A Levels (needed for MBBS)
                         </label>
                       </div>
                       <div className="sm:col-span-2">
+                        {profile.aSubjects?.length ? (
+                          <CertSubjects title="A Level subjects" level="A" rows={ibcc.a} counted={3} onManual={() => setProfile((prev) => ({ ...prev, aSubjects: undefined, aYear: prev.aYear || String(Math.max(...(prev.aSubjects ?? []).map((s) => s.year ?? 0)) || '') }))} />
+                        ) : (
+                        <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
                         <Field label="A Level grades" hint="3 subjects. Predicted grades are fine for now">
                           <div className="grid max-w-[260px] grid-cols-3 gap-2">
                             {profile.aGrades.map((g, i) => (
@@ -178,6 +223,15 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                             ))}
                           </div>
                         </Field>
+                        <Field label="Exam year" hint="IBCC's A* marks change by year" htmlFor="a-year">
+                          <Select id="a-year" value={profile.aYear ?? ''} onChange={(v) => set('aYear', v)}>
+                            <option value="">Not sure</option>
+                            <option value="2020">2020 or earlier</option>
+                            {IBCC_YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+                          </Select>
+                        </Field>
+                        </div>
+                        )}
                       </div>
                     </>
                   )}
@@ -283,12 +337,12 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
               {profile.track === 'alevel' && a.hssc !== null && <dd className="text-[13px] tabular-nums text-muted">{Math.round(a.hssc * 11)} of 1100</dd>}
             </div>
           </dl>
-          {profile.track === 'alevel' && <p className="mt-3 text-[13px] leading-relaxed text-body">IBCC converts each grade to marks: A* 90, A 85, B 75, C 65, D 55, E 45. Matric equivalent uses your best 8 O Levels; FSc equivalent adds your best 3 A Levels.</p>}
+          {profile.track === 'alevel' && <p className="mt-3 text-[13px] leading-relaxed text-body">IBCC converts grades to marks: A 85, B 75, C 65, D 55, E 45. A* is set by IBCC for each subject and exam year, from 93 to 96 since 2021. Matric equivalent is your best 8 O Levels; FSc equivalent adds your best 3 A Levels.</p>}
           <p className="mt-4 text-[13px] leading-relaxed text-muted">
             Saved on this device only. Nothing is sent anywhere except the photo you choose to upload.
           </p>
           <Button className="mt-5 w-full" disabled={!ready} onClick={onDone}>
-            See my universities <ArrowRight size={16} weight="bold" />
+            See my programmes <ArrowRight size={16} weight="bold" />
           </Button>
         </Card>
       </aside>

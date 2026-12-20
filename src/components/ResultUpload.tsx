@@ -7,7 +7,7 @@ export interface Extracted {
   obtained?: number
   total?: number
   grades?: string[]
-  subjects?: { subject: string; grade: string; counted: boolean }[]
+  subjects?: { subject: string; grade: string; year?: number | null; counted: boolean }[]
 }
 
 type Status = 'reading' | 'done' | 'failed'

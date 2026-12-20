@@ -23,7 +23,7 @@ export interface Extracted {
   total?: number
   grades?: string[]
   /** Every subject found, best first; counted marks the ones IBCC uses. */
-  subjects?: { subject: string; grade: string; counted: boolean }[]
+  subjects?: { subject: string; grade: string; year: number | null; counted: boolean }[]
 }
 
 interface Env {
@@ -48,13 +48,14 @@ const PROMPTS: Record<Kind, string> = {
     '"obtained" is the total marks obtained. "total" is the maximum marks, usually 1100, or 550 if only Part 1 is shown.',
   olevel:
     'These are Cambridge O Level (and possibly IGCSE) result certificates or statements of results, one or more pages. ' +
-    'Read the candidate name and every subject with its grade, across all pages. ' +
-    'Reply with JSON only: {"name": string or null, "subjects": [{"subject": string, "grade": string}]}. ' +
+    'Read the candidate name and every subject with its grade, across all pages, and the year of the examination series each subject was taken in (a page saying "November 2021 examination series" means 2021). ' +
+    'Reply with JSON only: {"name": string or null, "subjects": [{"subject": string, "grade": string, "year": number or null}]}. ' +
     'Write each grade as one of "A*", "A", "B", "C", "D", "E", "U": a grade printed as "A*(a*)" is "A*".',
   alevel:
     'These are Cambridge A Level result certificates or statements of results, one or more pages. ' +
     'Read the candidate name and every full Advanced Level subject with its grade. Leave out AS Level results. ' +
-    'Reply with JSON only: {"name": string or null, "subjects": [{"subject": string, "grade": string}]}. ' +
+    'Also give the year of the examination series each subject was taken in (a page saying "June 2024 examination series" means 2024). ' +
+    'Reply with JSON only: {"name": string or null, "subjects": [{"subject": string, "grade": string, "year": number or null}]}. ' +
     'Write each grade as one of "A*", "A", "B", "C", "D", "E", "U": a grade printed as "A(a)" is "A".',
 }
 
@@ -92,11 +93,14 @@ function clean(kind: Kind, raw: Record<string, unknown>): Extracted | null {
   }
   // Accept {subjects:[{subject, grade}]} or a plain {grades:[...]} list.
   const list = Array.isArray(raw.subjects)
-    ? raw.subjects.map((x) => x as { subject?: unknown; grade?: unknown })
+    ? raw.subjects.map((x) => x as { subject?: unknown; grade?: unknown; year?: unknown })
     : Array.isArray(raw.grades) ? raw.grades.map((g) => ({ subject: '', grade: g })) : []
   const subjects = list
-    .map((x) => ({ subject: typeof x?.subject === 'string' ? x.subject.trim().slice(0, 60) : '', grade: normGrade(x?.grade) }))
-    .filter((x): x is { subject: string; grade: string } => x.grade !== null)
+    .map((x) => {
+      const y = Number((x as { year?: unknown })?.year)
+      return { subject: typeof x?.subject === 'string' ? x.subject.trim().slice(0, 60) : '', grade: normGrade(x?.grade), year: Number.isInteger(y) && y >= 2000 && y <= 2035 ? y : null }
+    })
+    .filter((x): x is { subject: string; grade: string; year: number | null } => x.grade !== null)
     .sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade))
   if (!subjects.length) return null
   // Every subject is returned; IBCC counts only the best 8 O Level and best 3 A Level grades.

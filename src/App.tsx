@@ -138,7 +138,7 @@ export default function App() {
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             {tab === 'overview' && <OverviewTab profile={profile} go={go} useSample={() => { setProfile(sampleProfile); go('overview') }} />}
-            {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => go('universities')} onSave={() => { setProfile(profile); localStorage.setItem(SAVED, JSON.stringify(profile)); setSavedName(profile.name || 'My profile'); go('overview') }} />}
+            {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => { go('overview'); setTimeout(() => document.getElementById('programmes')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 450) }} onSave={() => { setProfile(profile); localStorage.setItem(SAVED, JSON.stringify(profile)); setSavedName(profile.name || 'My profile'); go('overview') }} />}
             {tab === 'universities' && <UniversitiesTab profile={profile} />}
             {tab === 'deadlines' && <DeadlinesTab />}
             {tab === 'medical' && <MedicalTab profile={profile} setProfile={setProfile} />}

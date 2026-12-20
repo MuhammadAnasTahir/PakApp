@@ -253,7 +253,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
       </Card>
 
       <div className="flex flex-col gap-10">
-        <Card className="px-5 py-4 sm:px-6">
+        <Card id="programmes" className="scroll-mt-28 px-5 py-4 sm:px-6">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[16px] font-bold">Your programmes</h2>
             <button type="button" onClick={() => go('universities')} className="text-[14px] font-semibold text-brand-700 hover:underline">See all</button>

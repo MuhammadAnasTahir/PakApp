@@ -3,8 +3,8 @@ import { CaretDown } from '@phosphor-icons/react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { Badge, Confidence } from '../lib/merit'
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-white ${className}`}>{children}</div>
+export function Card({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
+  return <div id={id} className={`rounded-xl border border-line bg-white ${className}`}>{children}</div>
 }
 
 export function Button({

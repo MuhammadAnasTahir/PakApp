@@ -32,7 +32,15 @@ export interface Profile {
   testModes?: { entry: boolean; sat: boolean }
   /** A Level students: Biology is one of their A Levels (needed for MBBS). */
   aBiology?: boolean
+  /** Subjects read from certificates, with the exam session year. Preferred over the plain grade lists. */
+  oSubjects?: GradedSubject[]
+  aSubjects?: GradedSubject[]
+  /** Exam session year for grades typed by hand. */
+  oYear?: string
+  aYear?: string
 }
+
+export interface GradedSubject { subject: string; grade: string; year?: number | null }
 
 /** MBBS is open to FSc Pre-Medical, or to A Level students with Biology. */
 export function medicalEligible(p: Profile) {
@@ -179,6 +187,45 @@ export const mdcat = raw.mdcat as unknown as {
 }
 const gradeToMarks = raw.ibcc.gradeToMarks as Record<string, number>
 export const GRADES = Object.keys(gradeToMarks)
+const aStarTable = raw.ibcc.aStar as unknown as Record<'O' | 'A', Record<string, Record<string, number>>>
+export const IBCC_YEARS = Object.keys(aStarTable.O)
+
+function subjectKey(s: string) {
+  const x = s.toLowerCase()
+  if (/math/.test(x)) return 'mathematics'
+  if (/pak/.test(x)) return 'pakistan'
+  if (/islam/.test(x)) return 'islamiyat'
+  if (/english/.test(x)) return 'english'
+  if (/urdu/.test(x)) return 'urdu'
+  if (/physics/.test(x)) return 'physics'
+  if (/chem/.test(x)) return 'chemistry'
+  if (/biol/.test(x)) return 'biology'
+  if (/computer (science|studies)|^computer$|^computing$/.test(x)) return 'computer'
+  return 'other'
+}
+
+/**
+ * IBCC marks for one grade. A* is "above 90" from the 2021 session: IBCC sets it per subject each year (93 to 96).
+ * Before 2021 it is 90. With no year known, 94 is used, the most common A* value since 2021.
+ */
+export function ibccMarks(level: 'O' | 'A', grade: string, subject = '', year?: number | null): number {
+  if (grade !== 'A*') return gradeToMarks[grade] ?? 0
+  if (year && year < 2021) return 90
+  const t = year ? aStarTable[level][String(year)] : undefined
+  if (!t) return 94
+  return t[subjectKey(subject)] ?? t.other
+}
+
+/** Each counted subject with its IBCC marks, best first: 8 O Levels and 3 A Levels. */
+export function ibccBreakdown(p: Profile) {
+  const rows = (level: 'O' | 'A', subs: GradedSubject[] | undefined, grades: string[], year: string | undefined) =>
+    (subs?.length ? subs : grades.filter(Boolean).map((g) => ({ subject: '', grade: g, year: num(year ?? '') })))
+      .map((s) => ({ ...s, marks: ibccMarks(level, s.grade, s.subject, s.year) }))
+      .sort((a, b) => b.marks - a.marks)
+  const o = rows('O', p.oSubjects, p.oGrades, p.oYear)
+  const a = rows('A', p.aSubjects, p.aGrades, p.aYear)
+  return { o, a, oCounted: o.slice(0, 8), aCounted: a.slice(0, 3) }
+}
 
 const num = (v: string) => {
   const n = parseFloat(v)
@@ -188,8 +235,9 @@ const num = (v: string) => {
 /** Matric (SSC) and FSc (HSSC) as percentages, using IBCC equivalence for O and A levels. */
 export function academics(p: Profile): { ssc: number | null; hssc: number | null; matricRaw?: [number, number]; fscRaw?: [number, number] } {
   if (p.track === 'alevel') {
-    const o = p.oGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0)
-    const a = p.aGrades.filter(Boolean).map((g) => gradeToMarks[g] ?? 0)
+    // IBCC: best 8 O Levels out of 800, scaled to 1100 for matric; plus 3 A Levels, out of 1100, for FSc.
+    const b = ibccBreakdown(p)
+    const o = b.oCounted.map((x) => x.marks), a = b.aCounted.map((x) => x.marks)
     const ssc = o.length === 8 ? o.reduce((s, x) => s + x, 0) / 8 : null
     const hssc = o.length === 8 && a.length === 3 ? (o.reduce((s, x) => s + x, 0) + a.reduce((s, x) => s + x, 0)) / 11 : null
     return { ssc, hssc }

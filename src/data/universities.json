@@ -26,8 +26,108 @@
       "E": 45,
       "U": 0
     },
-    "notes": "A* counts as 'above 90' from the 2021 session onward; 90 is used. Equivalence is usually 8 O Level subjects (Matric) and 8 O Level plus 3 A Level subjects out of 1100 (FSc). FAST shows O Level as (sum/800) x 850, and O Level 800 plus 3 A Levels out of 1100.",
-    "fastExampleSource": "https://www.nu.edu.pk/Admissions/OALevelEquivalance"
+    "notes": "A* is \"above 90\" from the 2021 session: IBCC publishes the marks per subject for each session (93 to 96). Before 2021 A* is 90. Other grades are fixed. Matric equivalent = best 8 O Levels out of 800, scaled to 1100 (IBCC worked example: (750/800) x 1100 = 844). FSc equivalent = those 8 O Levels plus 3 A Levels, out of 1100. FAST shows O Level as (sum/800) x 850.",
+    "fastExampleSource": "https://www.nu.edu.pk/Admissions/OALevelEquivalance",
+    "aStar": {
+      "O": {
+        "2021": {
+          "mathematics": 95,
+          "pakistan": 93,
+          "english": 93,
+          "urdu": 93,
+          "other": 94
+        },
+        "2022": {
+          "computer": 96,
+          "other": 95
+        },
+        "2023": {
+          "mathematics": 95,
+          "islamiyat": 95,
+          "urdu": 93,
+          "other": 94
+        },
+        "2024": {
+          "physics": 94,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 94,
+          "mathematics": 94,
+          "english": 93,
+          "urdu": 93,
+          "pakistan": 93,
+          "islamiyat": 94,
+          "other": 94
+        },
+        "2025": {
+          "physics": 94,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 94,
+          "mathematics": 94,
+          "english": 93,
+          "urdu": 93,
+          "pakistan": 93,
+          "islamiyat": 94,
+          "other": 94
+        },
+        "2026": {
+          "physics": 94,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 94,
+          "mathematics": 94,
+          "english": 93,
+          "urdu": 93,
+          "pakistan": 94,
+          "islamiyat": 94,
+          "other": 94
+        }
+      },
+      "A": {
+        "2021": {
+          "biology": 94,
+          "other": 93
+        },
+        "2022": {
+          "biology": 94,
+          "computer": 94,
+          "mathematics": 94,
+          "chemistry": 95,
+          "physics": 95,
+          "other": 95
+        },
+        "2023": {
+          "physics": 95,
+          "other": 94
+        },
+        "2024": {
+          "physics": 95,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 94,
+          "mathematics": 95,
+          "other": 94
+        },
+        "2025": {
+          "physics": 95,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 93,
+          "mathematics": 94,
+          "other": 94
+        },
+        "2026": {
+          "physics": 95,
+          "chemistry": 94,
+          "biology": 94,
+          "computer": 93,
+          "mathematics": 94,
+          "other": 94
+        }
+      }
+    },
+    "aStarSource": "https://ibcc.edu.pk/?p=5225 (subject-wise A* PDFs for each session, 2021 to 2026)"
   },
   "universities": [
     {
