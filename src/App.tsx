@@ -21,10 +21,12 @@ const tabs: { id: Tab; label: string; icon: typeof House }[] = [
 ]
 
 const STORE = 'pakapp.profile.v1'
+/** A copy made by Save my profile. Starting a new profile or trying Ali never touches it. */
+const SAVED = 'pakapp.saved.v1'
 
-function loadProfile(): Profile {
+function loadProfile(key = STORE): Profile {
   try {
-    const s = localStorage.getItem(STORE)
+    const s = localStorage.getItem(key)
     if (!s) return emptyProfile
     const p = { ...emptyProfile, ...JSON.parse(s) } as Profile
     // Older saves had one shared test score: copy it to every test.
@@ -51,6 +53,7 @@ export default function App() {
   const dir = idx === prevIdx.current ? 0 : idx > prevIdx.current ? 1 : -1
   useEffect(() => { prevIdx.current = idx }, [idx])
   const [details, setDetails] = useState(false)
+  const [savedName, setSavedName] = useState(() => (localStorage.getItem(SAVED) ? loadProfile(SAVED).name || 'My profile' : ''))
 
   useEffect(() => {
     const onHash = () => setTab(tabFromHash())
@@ -63,9 +66,13 @@ export default function App() {
     document.querySelector('[role=tab][aria-selected=true]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
   }, [tab])
 
-  const setProfile = (p: Profile) => {
-    setProfileState(p)
-    localStorage.setItem(STORE, JSON.stringify(p))
+  // Accepts a function too, so two card uploads finishing together both land.
+  const setProfile = (p: Profile | ((prev: Profile) => Profile)) => {
+    setProfileState((prev) => {
+      const next = typeof p === 'function' ? p(prev) : p
+      localStorage.setItem(STORE, JSON.stringify(next))
+      return next
+    })
   }
 
   const go = (t: Tab) => {
@@ -131,7 +138,7 @@ export default function App() {
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             {tab === 'overview' && <OverviewTab profile={profile} go={go} useSample={() => { setProfile(sampleProfile); go('overview') }} />}
-            {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => go('universities')} onSave={() => { setProfile(profile); go('overview') }} />}
+            {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => go('universities')} onSave={() => { setProfile(profile); localStorage.setItem(SAVED, JSON.stringify(profile)); setSavedName(profile.name || 'My profile'); go('overview') }} />}
             {tab === 'universities' && <UniversitiesTab profile={profile} />}
             {tab === 'deadlines' && <DeadlinesTab />}
             {tab === 'medical' && <MedicalTab profile={profile} setProfile={setProfile} />}
@@ -152,6 +159,8 @@ export default function App() {
         onClose={() => setWelcome(false)}
         onStart={() => { setWelcome(false); setProfile(emptyProfile); go('profile') }}
         onSample={() => { setWelcome(false); setProfile(sampleProfile); go('overview') }}
+        savedName={savedName}
+        onOpenSaved={() => { setWelcome(false); setProfile(loadProfile(SAVED)); go('overview') }}
       />
       <DetailsDialog open={details} onClose={() => setDetails(false)} />
     </div>

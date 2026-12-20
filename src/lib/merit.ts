@@ -26,7 +26,11 @@ export interface Profile {
   mdcatTotal: string
   fields: Field[]
   hafiz: boolean
+  /** Result cards already on file, shown as uploaded (the sample student has mock ones). */
+  cards?: Partial<Record<CardKind, string>>
 }
+
+export type CardKind = 'matric' | 'fsc' | 'olevel' | 'alevel'
 
 export const emptyProfile: Profile = {
   track: null,
@@ -55,6 +59,7 @@ export const sampleProfile: Profile = {
   track: 'fsc',
   name: 'Ali',
   city: 'Rawalpindi',
+  cards: { matric: '/samples/ali-matric.png', fsc: '/samples/ali-fsc.png' },
   group: 'pre-engineering',
   matricObtained: '1012',
   fscObtained: '935',

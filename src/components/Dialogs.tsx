@@ -57,8 +57,8 @@ function Modal({ open, onClose, labelledBy, children, wide }: { open: boolean; o
   )
 }
 
-export function WelcomeDialog({ open, onClose, onStart, onSample }: {
-  open: boolean; onClose: () => void; onStart: () => void; onSample: () => void
+export function WelcomeDialog({ open, onClose, onStart, onSample, savedName, onOpenSaved }: {
+  open: boolean; onClose: () => void; onStart: () => void; onSample: () => void; savedName: string; onOpenSaved: () => void
 }) {
   const choice = 'flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-[border-color,background-color,transform] active:scale-[0.99]'
   return (
@@ -86,6 +86,14 @@ export function WelcomeDialog({ open, onClose, onStart, onSample }: {
             <ArrowRight size={18} className="text-brand-700" />
           </button>
         </div>
+        {savedName && (
+          <p className="mt-5 text-center text-[14px] text-body">
+            Saved earlier?{' '}
+            <button type="button" onClick={onOpenSaved} className="font-semibold text-brand-700 underline-offset-4 hover:underline">
+              Open {savedName}'s profile
+            </button>
+          </p>
+        )}
       </div>
     </Modal>
   )

@@ -7,6 +7,7 @@ export interface Extracted {
   obtained?: number
   total?: number
   grades?: string[]
+  subjects?: { subject: string; grade: string; counted: boolean }[]
 }
 
 type Status = 'reading' | 'done' | 'failed'
@@ -16,11 +17,11 @@ interface Item {
   url: string | null
   status: Status
   message?: string
+  subjects?: Extracted['subjects']
 }
 
 const MAX = 10 * 1024 * 1024
 const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
-const MAX_PDF = 4 * 1024 * 1024
 
 function sizeLabel(b: number) {
   return b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
@@ -38,24 +39,26 @@ async function shrink(file: File): Promise<{ mediaType: string; data: string }> 
   return { mediaType: 'image/jpeg', data: canvas.toDataURL('image/jpeg', 0.88).split(',')[1] ?? '' }
 }
 
-function toBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader()
-    r.onload = () => resolve(String(r.result).split(',')[1] ?? '')
-    r.onerror = reject
-    r.readAsDataURL(file)
-  })
+/** A photo becomes one page; a PDF becomes one image per page (up to 4), drawn in the browser. */
+async function toPages(file: File) {
+  if (file.type !== 'application/pdf') return [await shrink(file)]
+  const { pdfToImages } = await import('../lib/pdf')
+  return pdfToImages(file)
 }
 
 export function ResultUpload({
-  title, kind, onExtract,
+  title, kind, onExtract, onFile,
 }: {
   title: string
+  /** A card already on file (Ali's sample cards): shown as uploaded until a new one is chosen. */
+  onFile?: string
   kind: 'matric' | 'fsc' | 'olevel' | 'alevel'
   onExtract: (d: Extracted) => void
 }) {
   const input = useRef<HTMLInputElement>(null)
-  const [item, setItem] = useState<Item | null>(null)
+  const [item, setItem] = useState<Item | null>(() =>
+    onFile ? { file: new File([], onFile.split('/').pop() ?? 'result-card.png'), url: onFile, status: 'done', message: 'Sample card on file. Its marks are filled in below.' } : null,
+  )
   const [drag, setDrag] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const reduce = useReducedMotion()
@@ -65,19 +68,20 @@ export function ResultUpload({
     setError(null)
     if (!ACCEPT.includes(file.type)) return setError('Use a JPG, PNG or PDF file.')
     if (file.size > MAX) return setError('That file is over 10 MB. Try a smaller photo.')
-    if (file.type === 'application/pdf' && file.size > MAX_PDF) return setError('That PDF is over 4 MB. Upload a photo of the card instead.')
     const url = file.type.startsWith('image/') ? URL.createObjectURL(file) : null
     setItem({ file, url, status: 'reading' })
     try {
       const res = await fetch('/api/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, ...(file.type === 'application/pdf' ? { mediaType: file.type, data: await toBase64(file) } : await shrink(file)) }),
+        body: JSON.stringify({ kind, pages: await toPages(file) }),
       })
       if (!res.ok) throw new Error(String(res.status))
       const data = (await res.json()) as Extracted
       onExtract(data)
-      setItem((i) => i && { ...i, status: 'done', message: 'Marks filled in below. Check them before you continue.' })
+      const n = data.grades?.length ?? 0
+      const extra = data.subjects && data.subjects.length > n ? ` Found ${data.subjects.length} subjects; your best ${n} count, as IBCC does.` : ''
+      setItem((i) => i && { ...i, status: 'done', subjects: data.subjects, message: (data.grades ? 'Grades' : 'Marks') + ' filled in below. Check them before you continue.' + extra })
     } catch {
       setItem((i) => i && { ...i, status: 'failed', message: "We couldn't read this card automatically. Type your marks below." })
     }
@@ -90,13 +94,13 @@ export function ResultUpload({
   }
 
   function clear() {
-    if (item?.url) URL.revokeObjectURL(item.url)
+    if (item?.url?.startsWith('blob:')) URL.revokeObjectURL(item.url)
     setItem(null)
     if (input.current) input.current.value = ''
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <AnimatePresence mode="wait" initial={false}>
         {!item ? (
@@ -128,19 +132,19 @@ export function ResultUpload({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex min-h-[168px] flex-col justify-between gap-3 rounded-xl border border-line bg-white p-3"
+            className="flex min-h-[168px] min-w-0 flex-col justify-between gap-3 rounded-xl border border-line bg-white p-3"
           >
             <div className="flex items-center gap-3">
               <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas">
                 {item.url ? (
-                  <img src={item.url} alt={`Preview of ${item.file.name}`} className="size-full object-cover" />
+                  <a href={item.url} target="_blank" rel="noreferrer" aria-label={`Open ${item.file.name} full size`} className="size-full"><img src={item.url} alt="" className="size-full object-cover transition-transform hover:scale-105" /></a>
                 ) : (
                   <FilePdf size={28} className="text-[#b42318]" />
                 )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] font-semibold text-ink">{item.file.name}</p>
-                <p className="text-[13px] text-muted">{sizeLabel(item.file.size)}</p>
+                <p className="text-[13px] text-muted">{item.file.size ? sizeLabel(item.file.size) : 'Sample card'}</p>
               </div>
               <button type="button" onClick={clear} aria-label="Remove file" className="flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-canvas hover:text-ink">
                 <X size={18} weight="bold" />
@@ -151,6 +155,19 @@ export function ResultUpload({
               {item.status === 'done' && <><CheckCircle size={16} weight="fill" className="mt-px shrink-0 text-brand-600" /><span className="text-body">{item.message}</span></>}
               {item.status === 'failed' && <><WarningCircle size={16} weight="fill" className="mt-px shrink-0 text-target" /><span className="text-body">{item.message}</span></>}
             </div>
+            {item.subjects && item.subjects.length > 0 && (
+              <ul className="flex min-w-0 flex-col gap-1 px-1 text-[13px]" aria-label="Subjects found">
+                {item.subjects.map((s, i) => (
+                  <li key={i} className={`flex items-center justify-between gap-3 ${s.counted ? 'text-ink' : 'text-muted'}`}>
+                    <span className="min-w-0 truncate">{s.subject || 'Subject ' + (i + 1)}</span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {!s.counted && <span className="text-[12px]">Not counted</span>}
+                      <span className="w-6 text-right font-semibold tabular-nums">{s.grade}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

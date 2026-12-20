@@ -37,19 +37,21 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   )
 }
 
-export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: Profile; setProfile: (p: Profile) => void; onDone: () => void; onSave: () => void }) {
+export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: Profile; setProfile: (p: Profile | ((prev: Profile) => Profile)) => void; onDone: () => void; onSave: () => void }) {
   const reduce = useReducedMotion()
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setProfile({ ...profile, [k]: v })
   const a = academics(profile)
 
   function fromCard(target: 'matric' | 'fsc' | 'olevel' | 'alevel', d: Extracted) {
-    const next = { ...profile }
+    setProfile((prev) => {
+    const next = { ...prev }
     if (d.name && !next.name) next.name = d.name
     if (target === 'matric' && d.obtained) { next.matricObtained = String(d.obtained); if (d.total) next.matricTotal = String(d.total) }
     if (target === 'fsc' && d.obtained) { next.fscObtained = String(d.obtained); if (d.total) next.fscTotal = String(d.total) }
     if (target === 'olevel' && d.grades) next.oGrades = [...d.grades, ...Array(8).fill('')].slice(0, 8)
     if (target === 'alevel' && d.grades) next.aGrades = [...d.grades, ...Array(3).fill('')].slice(0, 3)
-    setProfile(next)
+    return next
+    })
   }
 
   const ready = a.ssc !== null && a.hssc !== null
@@ -101,13 +103,13 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                 <div className="grid gap-4 sm:grid-cols-2">
                   {profile.track === 'fsc' ? (
                     <>
-                      <ResultUpload title="Matric result card" kind="matric" onExtract={(d) => fromCard('matric', d)} />
-                      <ResultUpload title="FSc result card" kind="fsc" onExtract={(d) => fromCard('fsc', d)} />
+                      <ResultUpload title="Matric result card" kind="matric" onFile={profile.cards?.matric} onExtract={(d) => fromCard('matric', d)} />
+                      <ResultUpload title="FSc result card" kind="fsc" onFile={profile.cards?.fsc} onExtract={(d) => fromCard('fsc', d)} />
                     </>
                   ) : (
                     <>
-                      <ResultUpload title="O Level statement of results" kind="olevel" onExtract={(d) => fromCard('olevel', d)} />
-                      <ResultUpload title="A Level statement of results" kind="alevel" onExtract={(d) => fromCard('alevel', d)} />
+                      <ResultUpload title="O Level statement of results" kind="olevel" onFile={profile.cards?.olevel} onExtract={(d) => fromCard('olevel', d)} />
+                      <ResultUpload title="A Level statement of results" kind="alevel" onFile={profile.cards?.alevel} onExtract={(d) => fromCard('alevel', d)} />
                     </>
                   )}
                 </div>
