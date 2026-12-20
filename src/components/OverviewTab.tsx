@@ -4,6 +4,7 @@ import { universities, evaluate, academics, profileComplete, TESTS, type Profile
 import { upcoming, daysLeft } from '../lib/deadlines'
 import { Card, Button, ChanceBadge, LogoTile } from './ui'
 import { LogoMark } from './Logo'
+import { Stagger, StaggerItem, CountUp } from './motion'
 import { UNI_LOGO, UNI_SHORT } from '../lib/brand'
 import type { Tab } from '../App'
 
@@ -33,9 +34,9 @@ function mixedMatches(p: Profile) {
 function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) {
   const rows = mixed ? mixedMatches(p) : topMatches(p, n)
   return (
-    <ul>
+    <Stagger as="ul">
       {rows.map((r, i) => (
-        <li key={i} className="flex items-center gap-3 py-3 [&+&]:border-t [&+&]:border-line">
+        <StaggerItem as="li" key={i} className="flex items-center gap-3 py-3 [&+&]:border-t [&+&]:border-line">
           <LogoTile src={UNI_LOGO[r.uniId]} short={UNI_SHORT[r.uniId]} size={40} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-semibold text-ink">{r.prog}</p>
@@ -47,9 +48,9 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
             <p className="text-[12px] tabular-nums text-muted">closed at {r.closing.toFixed(1)}%</p>
           </div>
           <div className="shrink-0 text-right sm:w-[84px]"><ChanceBadge badge={r.badge} /></div>
-        </li>
+        </StaggerItem>
       ))}
-    </ul>
+    </Stagger>
   )
 }
 
@@ -63,6 +64,8 @@ function HeroGraphic() {
     <div className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden>
       <div className="absolute inset-[6%] rounded-full bg-brand-50" />
       <div className="absolute inset-[22%] rounded-full border border-brand-100 bg-white/60" />
+      {/* The ring turns slowly; each logo turns back so it stays upright. */}
+      <div className="orbit absolute inset-0">
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
         {ring.map(({ u, x, y }, i) => (
           <motion.line
@@ -76,7 +79,7 @@ function HeroGraphic() {
         ))}
       </svg>
       <motion.div
-        className="absolute left-1/2 top-1/2 flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22%] bg-brand-700 shadow-[0_20px_40px_-16px_rgba(9,74,41,0.6)]"
+        className="absolute left-1/2 top-1/2 z-[1] flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22%] bg-brand-700 shadow-[0_20px_40px_-16px_rgba(9,74,41,0.6)]"
         initial={reduce ? false : { scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 18 }}
@@ -92,11 +95,12 @@ function HeroGraphic() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.35 + i * 0.06 }}
         >
-          <span className="flex size-[76px] items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(9,74,41,0.35)]">
+          <span className="orbit-counter flex size-[76px] items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(9,74,41,0.35)]">
             <LogoTile src={UNI_LOGO[u.id]} short={UNI_SHORT[u.id]} size={52} />
           </span>
         </motion.div>
       ))}
+      </div>
     </div>
   )
 }
@@ -111,11 +115,11 @@ function DeadlineStrip({ go, n = 8 }: { go: (t: Tab) => void; n?: number }) {
         <h2 className="text-2xl font-bold tracking-tight">Upcoming deadlines</h2>
         <button type="button" onClick={() => go('deadlines')} className="shrink-0 text-[14px] font-semibold text-brand-700 hover:underline">All deadlines</button>
       </div>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <Stagger as="ul" inView className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((d, i) => {
           const left = daysLeft(d.date)
           return (
-            <li key={i} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-200">
+            <StaggerItem as="li" key={i} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-200">
               <div className="flex items-center gap-3">
                 <LogoTile src={UNI_LOGO[d.uniId]} short={UNI_SHORT[d.uniId]} size={40} />
                 <div className="min-w-0">
@@ -127,10 +131,10 @@ function DeadlineStrip({ go, n = 8 }: { go: (t: Tab) => void; n?: number }) {
               <p className={`text-[14px] font-semibold tabular-nums ${left <= 7 ? 'text-reach' : left <= 30 ? 'text-target' : 'text-muted'}`}>
                 {left === 0 ? 'Today' : left === 1 ? 'Tomorrow' : `${left} days left`}
               </p>
-            </li>
+            </StaggerItem>
           )
         })}
-      </ul>
+      </Stagger>
     </section>
   )
 }
@@ -168,8 +172,8 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
   const first = p.name.split(' ')[0]
 
   const stats = [
-    { label: p.track === 'alevel' ? 'O Level equivalent' : 'Matric', value: a.ssc !== null ? `${a.ssc.toFixed(1)}%` : '-' },
-    { label: p.track === 'alevel' ? 'A Level equivalent' : 'FSc', value: a.hssc !== null ? `${a.hssc.toFixed(1)}%` : '-' },
+    { label: p.track === 'alevel' ? 'O Level equivalent' : 'Matric', value: a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-' },
+    { label: p.track === 'alevel' ? 'A Level equivalent' : 'FSc', value: a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-' },
     { label: 'Entry tests entered', value: `${TESTS.filter((t) => p.tests?.[t.id]).length} of ${TESTS.length}` },
   ]
 
@@ -193,7 +197,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
         <div className="col-span-2 flex items-center gap-4 border-t border-line px-5 py-4 sm:col-span-1 sm:border-t-0">
           {(['safe', 'target', 'reach'] as const).map((b) => (
             <div key={b} className="flex flex-col items-start gap-1">
-              <span className="text-2xl font-bold tabular-nums">{counts[b]}</span>
+              <span className="text-2xl font-bold tabular-nums"><CountUp value={counts[b]} decimals={0} /></span>
               <ChanceBadge badge={b} />
             </div>
           ))}

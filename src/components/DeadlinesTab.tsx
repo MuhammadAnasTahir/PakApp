@@ -5,6 +5,7 @@ import { upcoming, daysLeft, notAnnounced, downloadIcs, calendarLinks, type Date
 import { universities } from '../lib/merit'
 import { UNI_LOGO, UNI_SHORT } from '../lib/brand'
 import { Card, Button, LogoTile } from './ui'
+import { Stagger, StaggerItem } from './motion'
 
 const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' })
 const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric' })
@@ -144,14 +145,16 @@ export function DeadlinesTab() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="flex flex-col gap-4">
+        <Stagger className="flex flex-col gap-4">
           {[...byMonth.entries()].map(([month, list]) => (
-            <Card key={month} className="px-4 py-4 sm:px-6">
-              <h2 className="mb-1 text-[16px] font-bold">{month}</h2>
-              <DeadlineList items={list} actions />
-            </Card>
+            <StaggerItem key={month}>
+              <Card className="px-4 py-4 sm:px-6">
+                <h2 className="mb-1 text-[16px] font-bold">{month}</h2>
+                <DeadlineList items={list} actions />
+              </Card>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <Card className="p-5">
             <h2 className="text-[16px] font-bold">Not announced yet</h2>

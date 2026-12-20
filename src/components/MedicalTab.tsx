@@ -1,6 +1,7 @@
 import { mdcat, evaluateMdcat, mdcatBadge, academics, type Profile } from '../lib/merit'
 import { Card, Field, Input, ChanceBadge, LogoTile } from './ui'
 import { medLogo } from '../lib/brand'
+import { Stagger, StaggerItem, CountUp } from './motion'
 
 export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfile: (p: Profile) => void }) {
   const { aggregate, academicPart } = evaluateMdcat(profile)
@@ -30,7 +31,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
 
             <div className="mt-5 border-t border-line pt-5">
               <p className="text-[13px] text-muted">Your MBBS aggregate</p>
-              <p className="mt-0.5 text-[34px] font-bold tabular-nums tracking-tight text-ink">{aggregate !== null ? `${aggregate.toFixed(1)}%` : '-'}</p>
+              <p className="mt-0.5 text-[34px] font-bold tabular-nums tracking-tight text-ink">{aggregate !== null ? <CountUp value={aggregate} suffix="%" /> : '-'}</p>
               {academicPart !== null && aggregate === null && (
                 <p className="text-[14px] text-body">Your marks already give you {academicPart.toFixed(1)} of 50 points. Enter your MDCAT score for the rest.</p>
               )}
@@ -49,7 +50,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
           <div className="hidden grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1.4fr)_96px] gap-4 border-b border-line pb-2 text-[13px] font-medium text-muted md:grid">
             <span>College</span><span className="text-right">Closing merit</span><span>Note</span><span className="text-right">Chance</span>
           </div>
-          <ul>
+          <Stagger as="ul">
             {mdcat.closingMerits.map((c) => {
               const need = academicPart !== null ? ((c.lastClosingMerit - academicPart) / 0.5 / 100) * total : null
               const logo = medLogo(c.college)
@@ -62,7 +63,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
               } else if (need !== null && need > total) note = 'Even full marks in MDCAT would not reach last year\'s closing merit.'
               else note = `You need about ${Math.ceil(need ?? 0)} out of ${total} in MDCAT to match last year's closing merit.`
               return (
-                <li key={c.college} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-line py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1.4fr)_96px]">
+                <StaggerItem as="li" key={c.college} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-line py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1.4fr)_96px]">
                   <div className="flex min-w-0 items-center gap-3">
                     <LogoTile src={logo.src} short={logo.short} size={40} />
                     <div className="min-w-0">
@@ -75,10 +76,10 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
                   <div className="col-span-2 md:col-span-1 md:text-right">
                     {!eligible ? <ChanceBadge badge="ineligible" /> : aggregate !== null ? <ChanceBadge badge={mdcatBadge(aggregate, c.lastClosingMerit)} /> : <span className="text-[14px] text-muted">-</span>}
                   </div>
-                </li>
+                </StaggerItem>
               )
             })}
-          </ul>
+          </Stagger>
           <p className="mt-3 text-[13px] leading-relaxed text-muted">These closing merits come from the final 2025-26 merit list for Punjab's public medical colleges. Medical merits sit very close together, so Safe means at least 1 point above last year's closing merit and Reach means at least 1 point below.</p>
         </Card>
       </div>

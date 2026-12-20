@@ -3,6 +3,7 @@ import { BookOpenText, Certificate, Check, ArrowRight, FloppyDisk } from '@phosp
 import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track } from '../lib/merit'
 import { Card, Field, Input, Select, Button } from './ui'
 import { ResultUpload, type Extracted } from './ResultUpload'
+import { CountUp } from './motion'
 
 const tracks: { id: Track; title: string; body: string; icon: typeof BookOpenText }[] = [
   { id: 'fsc', title: 'Matric and FSc', body: 'Board results out of 1100, or FSc Part 1 if Part 2 is not out yet.', icon: BookOpenText },
@@ -249,11 +250,11 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
           <dl className="mt-4 grid grid-cols-2 gap-4">
             <div>
               <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'O Level equivalent' : 'Matric'}</dt>
-              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.ssc !== null ? `${a.ssc.toFixed(1)}%` : '-'}</dd>
+              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-'}</dd>
             </div>
             <div>
               <dt className="text-[13px] text-muted">{profile.track === 'alevel' ? 'A Level equivalent' : 'FSc'}</dt>
-              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.hssc !== null ? `${a.hssc.toFixed(1)}%` : '-'}</dd>
+              <dd className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight">{a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-'}</dd>
             </div>
           </dl>
           <p className="mt-4 text-[13px] leading-relaxed text-muted">

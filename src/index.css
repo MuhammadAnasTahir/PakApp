@@ -55,3 +55,10 @@ input[type="number"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Slow orbit for the hero logo ring. Each logo turns back so it stays upright. */
+@keyframes orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit { animation: orbit 140s linear infinite; }
+  .orbit-counter { animation: orbit 140s linear infinite reverse; }
+}

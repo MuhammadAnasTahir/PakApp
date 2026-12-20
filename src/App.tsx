@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { House, UserCircle, Buildings, CalendarBlank, FirstAidKit } from '@phosphor-icons/react'
 import { Logo } from './components/Logo'
@@ -45,6 +45,11 @@ export default function App() {
   const [profile, setProfileState] = useState<Profile>(loadProfile)
   const reduce = useReducedMotion()
   const [welcome, setWelcome] = useState(true)
+  // Slide direction follows the order of the tabs, so moving right slides content in from the right.
+  const prevIdx = useRef(tabs.findIndex((t) => t.id === tab))
+  const idx = tabs.findIndex((t) => t.id === tab)
+  const dir = idx === prevIdx.current ? 0 : idx > prevIdx.current ? 1 : -1
+  useEffect(() => { prevIdx.current = idx }, [idx])
   const [details, setDetails] = useState(false)
 
   useEffect(() => {
@@ -111,13 +116,19 @@ export default function App() {
       </header>
 
       <main id="panel" role="tabpanel" className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div
             key={tab}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -4 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            custom={dir}
+            variants={{
+              enter: (d: number) => ({ opacity: 0, x: d * 28, y: d === 0 ? 8 : 0 }),
+              center: { opacity: 1, x: 0, y: 0 },
+              exit: (d: number) => ({ opacity: 0, x: d * -20 }),
+            }}
+            initial={reduce ? false : 'enter'}
+            animate="center"
+            exit={reduce ? undefined : 'exit'}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             {tab === 'overview' && <OverviewTab profile={profile} go={go} useSample={() => { setProfile(sampleProfile); go('overview') }} />}
             {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => go('universities')} onSave={() => { setProfile(profile); go('overview') }} />}

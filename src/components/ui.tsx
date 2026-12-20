@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type InputHTMLAttributes } from 'react'
 import { CaretDown } from '@phosphor-icons/react'
+import { motion, useReducedMotion } from 'motion/react'
 import type { Badge, Confidence } from '../lib/merit'
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -72,9 +73,21 @@ const badgeStyles: Record<Badge, { label: string; cls: string }> = {
   none: { label: 'No cutoff yet', cls: 'bg-[#eef0ef] text-muted' },
 }
 
+/** Re-keyed on change, so a badge that flips (Target to Safe) pops in. */
 export function ChanceBadge({ badge }: { badge: Badge }) {
   const b = badgeStyles[badge]
-  return <span className={`inline-flex h-6 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold ${b.cls}`}>{b.label}</span>
+  const reduce = useReducedMotion()
+  return (
+    <motion.span
+      key={badge}
+      initial={reduce ? false : { opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+      className={`inline-flex h-6 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold ${b.cls}`}
+    >
+      {b.label}
+    </motion.span>
+  )
 }
 
 export function SourceTag({ year }: { confidence?: Confidence; year?: number | null }) {

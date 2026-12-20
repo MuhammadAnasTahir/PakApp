@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { CaretDown, ArrowSquareOut, CheckCircle, Circle } from '@phosphor-icons/react'
 import { universities, evaluate, evaluateGeneric, academics, fmt, weightsFor, testFor, testScore, type Profile, type University, type Field as FieldT, type Badge } from '../lib/merit'
 import { Card, ChanceBadge, SourceTag, LogoTile } from './ui'
+import { Stagger, StaggerItem } from './motion'
 import { UNI_LOGO, UNI_SHORT, UNI_WEBSITE, sectorLabel } from '../lib/brand'
 
 const filters: { id: FieldT | 'all'; label: string }[] = [
@@ -114,7 +115,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
               )}
 
               {progs.length > 0 && (
-                <div className="mt-4 overflow-x-auto">
+                <motion.div key={filter} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="mt-4 overflow-x-auto">
                   <table className="w-full min-w-[640px] text-left text-[14px]">
                     <thead>
                       <tr className="text-[13px] text-muted">
@@ -149,7 +150,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
                       })}
                     </tbody>
                   </table>
-                </div>
+                </motion.div>
               )}
 
               {u.closingMeritNote && <p className="mt-3 text-[13px] text-muted">{u.closingMeritNote}</p>}
@@ -216,11 +217,13 @@ export function UniversitiesTab({ profile }: { profile: Profile }) {
         <span className="flex items-center gap-1.5"><ChanceBadge badge="reach" /> 2 or more points below</span>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <Stagger className="flex flex-col gap-3">
         {universities.map((u) => (
-          <UniversityRow key={u.id} u={u} p={profile} filter={filter} open={open === u.id} toggle={() => setOpen(open === u.id ? null : u.id)} />
+          <StaggerItem key={u.id}>
+            <UniversityRow u={u} p={profile} filter={filter} open={open === u.id} toggle={() => setOpen(open === u.id ? null : u.id)} />
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
     </div>
   )
 }
