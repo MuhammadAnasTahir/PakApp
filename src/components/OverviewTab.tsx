@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, UserCircle } from '@phosphor-icons/react'
-import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes } from '../lib/merit'
+import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes, testFor, evaluateGeneric } from '../lib/merit'
 import { upcoming, daysLeft } from '../lib/deadlines'
 import { Card, Button, ChanceBadge, LogoTile } from './ui'
 import { LogoMark } from './Logo'
@@ -8,18 +9,48 @@ import { Stagger, StaggerItem, CountUp } from './motion'
 import { UNI_LOGO, UNI_SHORT } from '../lib/brand'
 import type { Tab } from '../App'
 
-function topMatches(p: Profile, n: number) {
-  const rows: { uniId: string; uni: string; prog: string; campus?: string; agg: number; closing: number; badge: Badge }[] = []
-  for (const u of universities) {
-    for (const pr of u.programs) {
-      if (p.fields.length && !p.fields.includes(pr.field)) continue
-      const r = evaluate(u, pr, p)
-      if (r.aggregate !== null && pr.lastClosingMerit !== null && r.badge !== 'ineligible')
-        rows.push({ uniId: u.id, uni: u.name, prog: pr.name, campus: pr.campus, agg: r.aggregate, closing: pr.lastClosingMerit, badge: r.badge })
-    }
+interface Row {
+  uniId: string; uni: string; prog: string; campus?: string
+  agg: number | null; closing: number | null; badge: Badge
+  /** Shown when there is no aggregate: the test score needed, or why there is none. */
+  note?: string
+}
+
+/** One university's rows, best chance first. */
+function uniRows(u: (typeof universities)[number], p: Profile): Row[] {
+  const order: Record<Badge, number> = { target: 0, safe: 1, reach: 2, none: 3, ineligible: 4 }
+  const t = testFor(u)
+  const base = { uniId: u.id, uni: u.name }
+  // LUMS and IBA publish no formula; PIEAS and NED publish a formula but no programme cutoffs.
+  if (!u.programs.length) {
+    if (u.admissionType === 'holistic')
+      return [{ ...base, prog: 'Undergraduate admission', agg: null, closing: null, badge: 'none', note: u.id === 'lums' ? 'Decided by overall review. Science and engineering need SAT, ACT or LCAT.' : 'Decided by the IBA aptitude test and an interview.' }]
+    const g = evaluateGeneric(u, 'engineering', p)
+    return [{ ...base, prog: 'Engineering and science programmes', agg: null, closing: null, badge: 'none', note: g !== null ? `Your aggregate is ${g.toFixed(1)}%. No programme cutoffs are published.` : `Add your ${t?.short ?? 'test'} score for an aggregate. No programme cutoffs are published.` }]
   }
-  const order: Record<Badge, number> = { target: 0, safe: 1, reach: 2, ineligible: 3, none: 4 }
-  return rows.sort((a, b) => order[a.badge] - order[b.badge] || b.closing - a.closing).slice(0, n)
+  const rows: Row[] = []
+  for (const pr of u.programs) {
+    if (p.fields.length && !p.fields.includes(pr.field)) continue
+    const r = evaluate(u, pr, p)
+    if (r.badge === 'ineligible') continue
+    const row = { ...base, prog: pr.name, campus: pr.campus, closing: pr.lastClosingMerit }
+    if (r.aggregate !== null && pr.lastClosingMerit !== null) { rows.push({ ...row, agg: r.aggregate, badge: r.badge }); continue }
+    let note = 'No cutoff published yet'
+    if (r.needOnTest !== null && r.needOnTest > 100) note = `Even full marks on the ${t?.short ?? 'test'} would not reach last year's cutoff`
+    else if (r.needOnTest !== null) note = `Needs ${Math.max(0, r.needOnTest).toFixed(1)}% on the ${t?.short ?? 'entry test'}`
+    rows.push({ ...row, agg: null, badge: r.needOnTest !== null && r.needOnTest > 100 ? 'reach' : 'none', note })
+  }
+  const rank = (r: Row) => (r.agg === null ? (r.badge === 'reach' ? 4 : 3) : order[r.badge])
+  return rows.sort((a, b) => rank(a) - rank(b) || (b.closing ?? 0) - (a.closing ?? 0))
+}
+
+/** Every programme, grouped by university in the same order as the Universities tab. */
+function allMatches(p: Profile): Row[] {
+  return universities.flatMap((u) => uniRows(u, p))
+}
+
+function topMatches(p: Profile, n: number) {
+  return allMatches(p).filter((r) => r.agg !== null).slice(0, n)
 }
 
 /** A spread across all three bands, for the sample preview. */
@@ -32,8 +63,12 @@ function mixedMatches(p: Profile) {
 }
 
 function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) {
-  const rows = mixed ? mixedMatches(p) : topMatches(p, n)
+  const all = mixed ? mixedMatches(p) : allMatches(p)
+  const [open, setOpen] = useState(false)
+  const firstPerUni = all.filter((r, i) => all.findIndex((x) => x.uniId === r.uniId) === i)
+  const rows = mixed || open ? all : firstPerUni.slice(0, n)
   return (
+    <>
     <Stagger as="ul">
       {rows.map((r, i) => (
         <StaggerItem as="li" key={i} className="flex items-center gap-3 py-3 [&+&]:border-t [&+&]:border-line">
@@ -41,16 +76,26 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-semibold text-ink">{r.prog}</p>
             <p className="truncate text-[13px] text-muted">{r.uni}{r.campus ? `, ${r.campus}` : ''}</p>
-            <p className="text-[13px] tabular-nums text-body sm:hidden">You {r.agg.toFixed(1)}%, closed at {r.closing.toFixed(1)}%</p>
+            <p className="text-[13px] tabular-nums text-body sm:hidden">{r.agg !== null && r.closing !== null ? `You ${r.agg.toFixed(1)}%, closed at ${r.closing.toFixed(1)}%` : r.note}</p>
           </div>
-          <div className="hidden text-right sm:block">
-            <p className="text-[14px] font-semibold tabular-nums text-ink">{r.agg.toFixed(1)}%</p>
-            <p className="text-[12px] tabular-nums text-muted">closed at {r.closing.toFixed(1)}%</p>
-          </div>
-          <div className="shrink-0 text-right sm:w-[84px]"><ChanceBadge badge={r.badge} /></div>
+          {r.agg !== null && r.closing !== null ? (
+            <div className="hidden text-right sm:block">
+              <p className="text-[14px] font-semibold tabular-nums text-ink">{r.agg.toFixed(1)}%</p>
+              <p className="text-[12px] tabular-nums text-muted">closed at {r.closing.toFixed(1)}%</p>
+            </div>
+          ) : (
+            <p className="hidden max-w-[260px] text-right text-[13px] text-body sm:block">{r.note}</p>
+          )}
+          <div className="shrink-0 text-right sm:w-[96px]">{r.agg !== null || r.badge === 'reach' ? <ChanceBadge badge={r.badge} /> : <span className="inline-flex h-6 items-center whitespace-nowrap rounded-full bg-[#eef0ef] px-2.5 text-[13px] font-semibold text-muted">{r.note?.startsWith('Needs') ? 'Add score' : r.note?.startsWith('Decided') ? 'Review' : 'No cutoff'}</span>}</div>
         </StaggerItem>
       ))}
     </Stagger>
+    {!mixed && all.length > firstPerUni.length && (
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 w-full rounded-lg py-2.5 text-[14px] font-semibold text-brand-700 transition-colors hover:bg-brand-50">
+        {open ? 'Show one per university' : `Show all ${all.length} programmes`}
+      </button>
+    )}
+    </>
   )
 }
 
@@ -211,12 +256,11 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
       <div className="flex flex-col gap-10">
         <Card className="px-5 py-4 sm:px-6">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[16px] font-bold">Programmes closest to your score</h2>
+            <h2 className="text-[16px] font-bold">Your programmes</h2>
             <button type="button" onClick={() => go('universities')} className="text-[14px] font-semibold text-brand-700 hover:underline">See all</button>
           </div>
-          {TESTS.some((t) => p.tests?.[t.id]) || p.satScore || p.actScore ? <MatchList p={p} n={6} /> : (
-            <p className="py-6 text-[15px] text-body">Add your entry test scores in your profile to see your chances. The Universities tab already shows the score you need for each programme.</p>
-          )}
+          <p className="mt-1 text-[14px] text-body">Your best programme at each university, in the same order as the Universities tab. Where a test score is missing, you see the score you need.</p>
+          <MatchList p={p} n={10} />
         </Card>
         <DeadlineStrip go={go} />
       </div>
