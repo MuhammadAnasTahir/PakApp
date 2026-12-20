@@ -28,6 +28,8 @@ export interface Profile {
   hafiz: boolean
   /** Result cards already on file, shown as uploaded (the sample student has mock ones). */
   cards?: Partial<Record<CardKind, string>>
+  /** O and A Level students choose which tests they took. Missing means both. */
+  testModes?: { entry: boolean; sat: boolean }
 }
 
 export type CardKind = 'matric' | 'fsc' | 'olevel' | 'alevel'
@@ -88,12 +90,19 @@ export function testFor(u: University) {
   return TESTS.find((t) => t.uni === u.id) ?? null
 }
 
+/** Whether this student's university entry tests and SAT/ACT scores are in use. */
+export function testModes(p: Profile) {
+  if (p.track !== 'alevel') return { entry: true, sat: false }
+  return { entry: p.testModes?.entry ?? true, sat: p.testModes?.sat ?? true }
+}
+
 /** The test percentage to use for a university, and where it came from. */
 export function testScore(u: University, p: Profile): { value: number | null; via: string | null } {
   const t = testFor(u)
-  const own = t ? num(p.tests?.[t.id] ?? '') : null
+  const m = testModes(p)
+  const own = t && m.entry ? num(p.tests?.[t.id] ?? '') : null
   if (own !== null) return { value: own, via: t!.short }
-  if (p.track === 'alevel' && SAT_UNIS.includes(u.id)) {
+  if (m.sat && SAT_UNIS.includes(u.id)) {
     const sat = num(p.satScore), act = num(p.actScore)
     if (sat !== null) return { value: (sat / 1600) * 100, via: 'SAT' }
     if (act !== null) return { value: (act / 36) * 100, via: 'ACT' }

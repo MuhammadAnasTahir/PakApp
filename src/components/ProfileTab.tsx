@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { BookOpenText, Certificate, Check, ArrowRight, FloppyDisk } from '@phosphor-icons/react'
-import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track } from '../lib/merit'
+import { academics, GRADES, TESTS, type Field as FieldT, type Group, type Profile, type Track, testModes } from '../lib/merit'
 import { Card, Field, Input, Select, Button } from './ui'
 import { ResultUpload, type Extracted } from './ResultUpload'
 import { CountUp } from './motion'
@@ -41,6 +41,7 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
   const reduce = useReducedMotion()
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setProfile({ ...profile, [k]: v })
   const a = academics(profile)
+  const modes = testModes(profile)
 
   function fromCard(target: 'matric' | 'fsc' | 'olevel' | 'alevel', d: Extracted) {
     setProfile((prev) => {
@@ -179,6 +180,20 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
               </Step>
 
               <Step n={4} title="Entry tests">
+                {profile.track === 'alevel' && (
+                  <fieldset className="-mt-2 mb-5">
+                    <legend className="mb-2 text-[15px] text-body">Which tests are you taking? Tick one or both.</legend>
+                    <div className="flex flex-wrap gap-3">
+                      {([['entry', 'University entry tests'], ['sat', 'SAT or ACT']] as const).map(([k, label]) => (
+                        <label key={k} className={`flex cursor-pointer items-center gap-2.5 rounded-lg border px-4 py-2.5 text-[15px] transition-colors ${modes[k] ? 'border-brand-600 bg-brand-50 text-ink' : 'border-line text-body hover:border-brand-200'}`}>
+                          <input type="checkbox" checked={modes[k]} onChange={(e) => set('testModes', { ...modes, [k]: e.target.checked })} className="size-4 accent-brand-700" />
+                          {label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                {modes.entry && (<>
                 <p className="-mt-2 mb-5 max-w-[62ch] text-[15px] text-body">
                   Each university sets its own test. Enter the score you got, or the one you expect, as a percentage. Leave a test empty and PakApp shows the score you need on it instead. LUMS and IBA hold their own tests and decide by overall review, so they have no box here.
                 </p>
@@ -192,8 +207,9 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                     </Field>
                   ))}
                 </div>
-                {profile.track === 'alevel' && (
-                  <div className="mt-6 border-t border-line pt-5">
+                </>)}
+                {modes.sat && (
+                  <div className={modes.entry ? 'mt-6 border-t border-line pt-5' : ''}>
                     <h3 className="text-[15px] font-semibold text-ink">SAT or ACT</h3>
                     <p className="mt-1 max-w-[62ch] text-[14px] text-body">NUST and FAST accept these in place of their own test. LUMS also asks for one for science and engineering.</p>
                     <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -206,6 +222,7 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                     </div>
                   </div>
                 )}
+                {!modes.entry && !modes.sat && <p className="text-[14px] text-muted">Tick a box to add scores. Without them PakApp shows the score you need for each programme.</p>}
               </Step>
 
               <Step n={5} title="Your interests">

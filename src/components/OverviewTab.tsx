@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, UserCircle } from '@phosphor-icons/react'
-import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge } from '../lib/merit'
+import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes } from '../lib/merit'
 import { upcoming, daysLeft } from '../lib/deadlines'
 import { Card, Button, ChanceBadge, LogoTile } from './ui'
 import { LogoMark } from './Logo'
@@ -169,19 +169,23 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
   const a = academics(p)
   const counts: Record<Badge, number> = { safe: 0, target: 0, reach: 0, ineligible: 0, none: 0 }
   universities.forEach((u) => u.programs.forEach((pr) => { if (!p.fields.length || p.fields.includes(pr.field)) counts[evaluate(u, pr, p).badge]++ }))
-  const first = p.name.split(' ')[0]
+  const name = p.name.trim()
+  const m = testModes(p)
+  const sat = p.satScore ? `SAT ${p.satScore}` : p.actScore ? `ACT ${p.actScore}` : '-'
 
   const stats = [
     { label: p.track === 'alevel' ? 'O Level equivalent' : 'Matric', value: a.ssc !== null ? <CountUp value={a.ssc} suffix="%" /> : '-' },
     { label: p.track === 'alevel' ? 'A Level equivalent' : 'FSc', value: a.hssc !== null ? <CountUp value={a.hssc} suffix="%" /> : '-' },
-    { label: 'Entry tests entered', value: `${TESTS.filter((t) => p.tests?.[t.id]).length} of ${TESTS.length}` },
+    m.entry || !m.sat
+      ? { label: 'Entry tests entered', value: `${TESTS.filter((t) => p.tests?.[t.id]).length} of ${TESTS.length}` }
+      : { label: 'SAT or ACT', value: sat },
   ]
 
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">{first ? `Welcome back, ${first}` : 'Your dashboard'}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">{name ? `Welcome back, ${name}` : 'Your dashboard'}</h1>
           <p className="mt-1 text-[15px] text-body">Here is where you stand for the 2027 intake.</p>
         </div>
         <Button variant="secondary" onClick={() => go('profile')}><UserCircle size={18} /> Edit profile</Button>
@@ -196,7 +200,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
         ))}
         <div className="col-span-2 flex items-center gap-4 border-t border-line px-5 py-4 sm:col-span-1 sm:border-t-0">
           {(['safe', 'target', 'reach'] as const).map((b) => (
-            <div key={b} className="flex flex-col items-start gap-1">
+            <div key={b} className="flex flex-col items-center gap-1">
               <span className="text-2xl font-bold tabular-nums"><CountUp value={counts[b]} decimals={0} /></span>
               <ChanceBadge badge={b} />
             </div>
