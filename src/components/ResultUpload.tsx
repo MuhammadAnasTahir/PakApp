@@ -19,10 +19,23 @@ interface Item {
 }
 
 const MAX = 10 * 1024 * 1024
-const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'application/pdf']
+const ACCEPT = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
+const MAX_PDF = 4 * 1024 * 1024
 
 function sizeLabel(b: number) {
   return b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`
+}
+
+/** Shrinks a photo to at most 1600px on its long side as JPEG: enough to read marks, small enough to upload fast. */
+async function shrink(file: File): Promise<{ mediaType: string; data: string }> {
+  const bmp = await createImageBitmap(file)
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bmp.width * scale)
+  canvas.height = Math.round(bmp.height * scale)
+  canvas.getContext('2d')!.drawImage(bmp, 0, 0, canvas.width, canvas.height)
+  bmp.close()
+  return { mediaType: 'image/jpeg', data: canvas.toDataURL('image/jpeg', 0.88).split(',')[1] ?? '' }
 }
 
 function toBase64(file: File): Promise<string> {
@@ -52,13 +65,14 @@ export function ResultUpload({
     setError(null)
     if (!ACCEPT.includes(file.type)) return setError('Use a JPG, PNG or PDF file.')
     if (file.size > MAX) return setError('That file is over 10 MB. Try a smaller photo.')
+    if (file.type === 'application/pdf' && file.size > MAX_PDF) return setError('That PDF is over 4 MB. Upload a photo of the card instead.')
     const url = file.type.startsWith('image/') ? URL.createObjectURL(file) : null
     setItem({ file, url, status: 'reading' })
     try {
       const res = await fetch('/api/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, mediaType: file.type, data: await toBase64(file) }),
+        body: JSON.stringify({ kind, ...(file.type === 'application/pdf' ? { mediaType: file.type, data: await toBase64(file) } : await shrink(file)) }),
       })
       if (!res.ok) throw new Error(String(res.status))
       const data = (await res.json()) as Extracted
