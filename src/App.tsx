@@ -7,7 +7,7 @@ import { ProfileTab } from './components/ProfileTab'
 import { UniversitiesTab } from './components/UniversitiesTab'
 import { DeadlinesTab } from './components/DeadlinesTab'
 import { MedicalTab } from './components/MedicalTab'
-import { WelcomeDialog, DetailsDialog } from './components/Dialogs'
+import { DetailsDialog } from './components/Dialogs'
 import { emptyProfile, sampleProfile, TESTS, type Profile } from './lib/merit'
 
 export type Tab = 'overview' | 'profile' | 'universities' | 'deadlines' | 'medical'
@@ -46,7 +46,6 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash)
   const [profile, setProfileState] = useState<Profile>(loadProfile)
   const reduce = useReducedMotion()
-  const [welcome, setWelcome] = useState(true)
   // Slide direction follows the order of the tabs, so moving right slides content in from the right.
   const prevIdx = useRef(tabs.findIndex((t) => t.id === tab))
   const idx = tabs.findIndex((t) => t.id === tab)
@@ -137,7 +136,7 @@ export default function App() {
             exit={reduce ? undefined : 'exit'}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            {tab === 'overview' && <OverviewTab profile={profile} go={go} useSample={() => { setProfile(sampleProfile); go('overview') }} />}
+            {tab === 'overview' && <OverviewTab profile={profile} go={go} useSample={() => { setProfile(sampleProfile); go('overview') }} savedName={savedName} openSaved={() => { setProfile(loadProfile(SAVED)); go('overview') }} />}
             {tab === 'profile' && <ProfileTab profile={profile} setProfile={setProfile} onDone={() => { go('overview'); setTimeout(() => document.getElementById('programmes')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 450) }} onSave={() => { setProfile(profile); localStorage.setItem(SAVED, JSON.stringify(profile)); setSavedName(profile.name || 'My profile'); go('overview') }} />}
             {tab === 'universities' && <UniversitiesTab profile={profile} />}
             {tab === 'deadlines' && <DeadlinesTab />}
@@ -153,15 +152,6 @@ export default function App() {
           <button type="button" onClick={() => setDetails(true)} className="font-semibold text-brand-700 hover:underline">Click here for more details</button>
         </div>
       </footer>
-
-      <WelcomeDialog
-        open={welcome}
-        onClose={() => setWelcome(false)}
-        onStart={() => { setWelcome(false); setProfile(emptyProfile); go('profile') }}
-        onSample={() => { setWelcome(false); setProfile(sampleProfile); go('overview') }}
-        savedName={savedName}
-        onOpenSaved={() => { setWelcome(false); setProfile(loadProfile(SAVED)); go('overview') }}
-      />
       <DetailsDialog open={details} onClose={() => setDetails(false)} />
     </div>
   )
