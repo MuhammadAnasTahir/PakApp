@@ -254,10 +254,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
 
       <div className="flex flex-col gap-10">
         <Card id="programmes" className="scroll-mt-28 px-5 py-4 sm:px-6">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[16px] font-bold">Your programmes</h2>
-            <button type="button" onClick={() => go('universities')} className="text-[14px] font-semibold text-brand-700 hover:underline">See all</button>
-          </div>
+          <h2 className="text-[16px] font-bold">Your programmes</h2>
           <p className="mt-1 text-[14px] text-body">Every programme in your fields, grouped by university in the same order as the Universities tab, best chances first. Where a test score is missing, you see the score you need.</p>
           <MatchList p={p} />
         </Card>
