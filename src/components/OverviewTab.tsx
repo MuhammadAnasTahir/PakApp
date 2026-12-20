@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, UserCircle } from '@phosphor-icons/react'
 import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge, testModes, testFor, evaluateGeneric, chancePercent, holisticEligibility } from '../lib/merit'
@@ -67,13 +66,9 @@ function mixedMatches(p: Profile) {
   return [...pick('safe', 2, seen), ...pick('target', 2, seen), ...pick('reach', 1, new Set())]
 }
 
-function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) {
-  const all = mixed ? mixedMatches(p) : allMatches(p)
-  const [open, setOpen] = useState(false)
-  const firstPerUni = all.filter((r, i) => all.findIndex((x) => x.uniId === r.uniId) === i)
-  const rows = mixed || open ? all : firstPerUni.slice(0, n)
+function MatchList({ p, mixed }: { p: Profile; mixed?: boolean }) {
+  const rows = mixed ? mixedMatches(p) : allMatches(p)
   return (
-    <>
     <Stagger as="ul">
       {rows.map((r, i) => (
         <StaggerItem as="li" key={i} className="flex items-center gap-3 py-3 [&+&]:border-t [&+&]:border-line">
@@ -99,12 +94,6 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
         </StaggerItem>
       ))}
     </Stagger>
-    {!mixed && all.length > firstPerUni.length && (
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 w-full rounded-lg py-2.5 text-[14px] font-semibold text-brand-700 transition-colors hover:bg-brand-50">
-        {open ? 'Show one per university' : `Show all ${all.length} programmes`}
-      </button>
-    )}
-    </>
   )
 }
 
@@ -269,8 +258,8 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
             <h2 className="text-[16px] font-bold">Your programmes</h2>
             <button type="button" onClick={() => go('universities')} className="text-[14px] font-semibold text-brand-700 hover:underline">See all</button>
           </div>
-          <p className="mt-1 text-[14px] text-body">Your best programme at each university, in the same order as the Universities tab. Where a test score is missing, you see the score you need.</p>
-          <MatchList p={p} n={10} />
+          <p className="mt-1 text-[14px] text-body">Every programme in your fields, grouped by university in the same order as the Universities tab, best chances first. Where a test score is missing, you see the score you need.</p>
+          <MatchList p={p} />
         </Card>
         <DeadlineStrip go={go} />
       </div>
