@@ -140,7 +140,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-6 text-[13px] text-muted sm:px-6">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-6 text-center text-[13px] text-muted sm:px-6">
           <p>Formulas and dates are taken from each university's admission pages</p>
           <span aria-hidden className="text-[#c9d1cd]">|</span>
           <button type="button" onClick={() => setDetails(true)} className="font-semibold text-brand-700 hover:underline">Click here for more details</button>
@@ -150,9 +150,7 @@ export default function App() {
       <WelcomeDialog
         open={welcome}
         onClose={() => setWelcome(false)}
-        name={profile.name}
-        onContinue={() => { setWelcome(false); go('overview') }}
-        onStart={() => { setWelcome(false); if (profile.name) setProfile(emptyProfile); go('profile') }}
+        onStart={() => { setWelcome(false); setProfile(emptyProfile); go('profile') }}
         onSample={() => { setWelcome(false); setProfile(sampleProfile); go('overview') }}
       />
       <DetailsDialog open={details} onClose={() => setDetails(false)} />

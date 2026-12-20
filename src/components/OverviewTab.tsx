@@ -78,14 +78,6 @@ function HeroGraphic() {
           />
         ))}
       </svg>
-      <motion.div
-        className="absolute left-1/2 top-1/2 z-[1] flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22%] bg-brand-700 shadow-[0_20px_40px_-16px_rgba(9,74,41,0.6)]"
-        initial={reduce ? false : { scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-      >
-        <LogoMark size={64} plain />
-      </motion.div>
       {ring.map(({ u, x, y }, i) => (
         <motion.div
           key={u.id}
@@ -101,6 +93,14 @@ function HeroGraphic() {
         </motion.div>
       ))}
       </div>
+      <motion.div
+        className="absolute left-1/2 top-1/2 z-[1] flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22%] bg-brand-700 shadow-[0_20px_40px_-16px_rgba(9,74,41,0.6)]"
+        initial={reduce ? false : { scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+      >
+        <LogoMark size={64} plain />
+      </motion.div>
     </div>
   )
 }

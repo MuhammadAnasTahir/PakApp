@@ -57,8 +57,8 @@ function Modal({ open, onClose, labelledBy, children, wide }: { open: boolean; o
   )
 }
 
-export function WelcomeDialog({ open, onClose, name, onStart, onSample, onContinue }: {
-  open: boolean; onClose: () => void; name: string; onStart: () => void; onSample: () => void; onContinue: () => void
+export function WelcomeDialog({ open, onClose, onStart, onSample }: {
+  open: boolean; onClose: () => void; onStart: () => void; onSample: () => void
 }) {
   const choice = 'flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-[border-color,background-color,transform] active:scale-[0.99]'
   return (
@@ -66,23 +66,13 @@ export function WelcomeDialog({ open, onClose, name, onStart, onSample, onContin
       <div className="p-6 sm:p-8">
         <LogoMark size={44} />
         <h2 id="welcome-title" className="mt-5 text-[24px] font-bold leading-tight tracking-tight text-ink">Welcome to PakApp</h2>
-        <p className="mt-2 text-[15px] leading-relaxed text-body">See your chances at 10 universities and 13 Punjab medical colleges from one profile.</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-body">See your chances at and apply to 10 universities and 13 Punjab medical colleges from PakApp.</p>
 
         <div className="mt-6 flex flex-col gap-3">
-          {name && (
-            <button type="button" data-autofocus onClick={onContinue} className={`${choice} border-brand-600 bg-brand-50 hover:bg-brand-100`}>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white"><UserCircle size={22} /></span>
-              <span className="flex-1">
-                <span className="block text-[15px] font-semibold text-ink">Continue as {name}</span>
-                <span className="block text-[14px] text-body">Pick up where you left off.</span>
-              </span>
-              <ArrowRight size={18} className="text-brand-700" />
-            </button>
-          )}
-          <button type="button" data-autofocus={name ? undefined : true} onClick={onStart} className={`${choice} ${name ? 'border-line hover:border-brand-200' : 'border-brand-600 bg-brand-50 hover:bg-brand-100'}`}>
-            <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${name ? 'bg-canvas text-brand-700' : 'bg-brand-700 text-white'}`}><UserCircle size={22} /></span>
+          <button type="button" data-autofocus onClick={onStart} className={`${choice} border-brand-600 bg-brand-50 hover:bg-brand-100`}>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white"><UserCircle size={22} /></span>
             <span className="flex-1">
-              <span className="block text-[15px] font-semibold text-ink">{name ? 'Start a new profile' : 'Start my profile'}</span>
+              <span className="block text-[15px] font-semibold text-ink">Start a new profile</span>
               <span className="block text-[14px] text-body">Upload your result cards or type your marks.</span>
             </span>
             <ArrowRight size={18} className="text-brand-700" />
@@ -90,8 +80,8 @@ export function WelcomeDialog({ open, onClose, name, onStart, onSample, onContin
           <button type="button" onClick={onSample} className={`${choice} border-line hover:border-brand-200`}>
             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-canvas text-brand-700"><Student size={22} /></span>
             <span className="flex-1">
-              <span className="block text-[15px] font-semibold text-ink">Try a sample student</span>
-              <span className="block text-[14px] text-body">Ali: Matric 92%, FSc 85%, entry tests 72%.</span>
+              <span className="block text-[15px] font-semibold text-ink">Try Ali (a sample student)</span>
+              <span className="block text-[14px] text-body">Matric 92%, FSc 85%, entry tests 72%.</span>
             </span>
             <ArrowRight size={18} className="text-brand-700" />
           </button>
