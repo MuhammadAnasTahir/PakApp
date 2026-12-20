@@ -182,7 +182,7 @@ function DeadlineStrip({ go, n = 8 }: { go: (t: Tab) => void; n?: number }) {
   )
 }
 
-function Landing({ go, useSample, savedName, openSaved }: { go: (t: Tab) => void; useSample: () => void; savedName?: string; openSaved?: () => void }) {
+function Landing({ go, useSample }: { go: (t: Tab) => void; useSample: () => void }) {
   const reduce = useReducedMotion()
   const enter = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: d, ease: [0.16, 1, 0.3, 1] as const } })
 
@@ -200,11 +200,6 @@ function Landing({ go, useSample, savedName, openSaved }: { go: (t: Tab) => void
             <Button onClick={() => go('profile')}>Start my profile <ArrowRight size={16} weight="bold" /></Button>
             <Button variant="secondary" onClick={useSample}>Try a sample student</Button>
           </motion.div>
-          {savedName && openSaved && (
-            <motion.p {...enter(0.2)} className="mt-4 text-[15px] text-body">
-              Saved earlier? <button type="button" onClick={openSaved} className="font-semibold text-brand-700 hover:underline">Open {savedName}&apos;s profile</button>
-            </motion.p>
-          )}
         </div>
         <HeroGraphic />
       </section>
@@ -272,6 +267,6 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
   )
 }
 
-export function OverviewTab({ profile, go, useSample, savedName, openSaved }: { profile: Profile; go: (t: Tab) => void; useSample: () => void; savedName?: string; openSaved?: () => void }) {
-  return profileComplete(profile) ? <Dashboard p={profile} go={go} /> : <Landing go={go} useSample={useSample} savedName={savedName} openSaved={openSaved} />
+export function OverviewTab({ profile, go, useSample }: { profile: Profile; go: (t: Tab) => void; useSample: () => void }) {
+  return profileComplete(profile) ? <Dashboard p={profile} go={go} /> : <Landing go={go} useSample={useSample} />
 }

@@ -314,7 +314,7 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
               <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
                 {!ready && <p className="text-[14px] text-muted">Add your marks in step 3 to save.</p>}
                 <Button disabled={!ready} onClick={onSave}>
-                  <FloppyDisk size={18} /> Save my profile
+                  <FloppyDisk size={18} /> Save and see my dashboard
                 </Button>
               </div>
             </motion.div>
