@@ -709,15 +709,36 @@
         {
           "name": "BS Computer Science",
           "field": "computing",
-          "lastClosingMerit": 68.5,
-          "meritYear": 2026,
+          "lastClosingMerit": 74.2,
+          "meritYear": 2025,
           "confidence": "third-party",
-          "source": "https://www.ilmkidunya.com/colleges/national-university-of-computer-emerging-sciences-islamabad-merit-lists.aspx",
+          "source": "https://www.tayarishayari.com/merit-lists/national-university-of-computer-and-emerging-sciences-fast-nu-merit-list/lahore-campus-merit-list",
           "campus": "Lahore",
           "range": [
             68,
             69
-          ]
+          ],
+          "note": "NU Test basis, NU-2025 merit list"
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 75.4,
+          "meritYear": 2025,
+          "confidence": "third-party",
+          "source": "https://www.tayarishayari.com/merit-lists/national-university-of-computer-and-emerging-sciences-fast-nu-merit-list/lahore-campus-merit-list",
+          "campus": "Lahore",
+          "note": "NU Test basis, NU-2025 merit list"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 72.5,
+          "meritYear": 2025,
+          "confidence": "third-party",
+          "source": "https://www.tayarishayari.com/merit-lists/national-university-of-computer-and-emerging-sciences-fast-nu-merit-list/lahore-campus-merit-list",
+          "campus": "Lahore",
+          "note": "NU Test basis, NU-2025 merit list"
         },
         {
           "name": "BS Electrical Engineering",
