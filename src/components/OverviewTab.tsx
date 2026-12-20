@@ -1,19 +1,20 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, UserCircle } from '@phosphor-icons/react'
-import { universities, evaluate, academics, sampleProfile, profileComplete, type Profile, type Badge } from '../lib/merit'
-import { upcoming } from '../lib/deadlines'
-import { Card, Button, ChanceBadge } from './ui'
-import { DeadlineList } from './DeadlinesTab'
+import { universities, evaluate, academics, profileComplete, TESTS, type Profile, type Badge } from '../lib/merit'
+import { upcoming, daysLeft } from '../lib/deadlines'
+import { Card, Button, ChanceBadge, LogoTile } from './ui'
+import { LogoMark } from './Logo'
+import { UNI_LOGO, UNI_SHORT } from '../lib/brand'
 import type { Tab } from '../App'
 
 function topMatches(p: Profile, n: number) {
-  const rows: { uni: string; prog: string; campus?: string; agg: number; closing: number; badge: Badge }[] = []
+  const rows: { uniId: string; uni: string; prog: string; campus?: string; agg: number; closing: number; badge: Badge }[] = []
   for (const u of universities) {
     for (const pr of u.programs) {
       if (p.fields.length && !p.fields.includes(pr.field)) continue
       const r = evaluate(u, pr, p)
       if (r.aggregate !== null && pr.lastClosingMerit !== null && r.badge !== 'ineligible')
-        rows.push({ uni: u.name, prog: pr.name, campus: pr.campus, agg: r.aggregate, closing: pr.lastClosingMerit, badge: r.badge })
+        rows.push({ uniId: u.id, uni: u.name, prog: pr.name, campus: pr.campus, agg: r.aggregate, closing: pr.lastClosingMerit, badge: r.badge })
     }
   }
   const order: Record<Badge, number> = { target: 0, safe: 1, reach: 2, ineligible: 3, none: 4 }
@@ -35,6 +36,7 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
     <ul>
       {rows.map((r, i) => (
         <li key={i} className="flex items-center gap-3 py-3 [&+&]:border-t [&+&]:border-line">
+          <LogoTile src={UNI_LOGO[r.uniId]} short={UNI_SHORT[r.uniId]} size={40} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-semibold text-ink">{r.prog}</p>
             <p className="truncate text-[13px] text-muted">{r.uni}{r.campus ? `, ${r.campus}` : ''}</p>
@@ -51,14 +53,95 @@ function MatchList({ p, n, mixed }: { p: Profile; n: number; mixed?: boolean }) 
   )
 }
 
+function HeroGraphic() {
+  const reduce = useReducedMotion()
+  const ring = universities.map((u, i) => {
+    const a = (i / universities.length) * Math.PI * 2 - Math.PI / 2
+    return { u, x: 50 + Math.cos(a) * 40, y: 50 + Math.sin(a) * 40 }
+  })
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden>
+      <div className="absolute inset-[6%] rounded-full bg-brand-50" />
+      <div className="absolute inset-[22%] rounded-full border border-brand-100 bg-white/60" />
+      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
+        {ring.map(({ u, x, y }, i) => (
+          <motion.line
+            key={u.id}
+            x1={50} y1={50} x2={x} y2={y}
+            stroke="var(--color-brand-200)" strokeWidth={0.35} strokeDasharray="1.2 1.2"
+            initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.25 + i * 0.05, ease: 'easeOut' }}
+          />
+        ))}
+      </svg>
+      <motion.div
+        className="absolute left-1/2 top-1/2 flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[22%] bg-brand-700 shadow-[0_20px_40px_-16px_rgba(9,74,41,0.6)]"
+        initial={reduce ? false : { scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 200, damping: 18 }}
+      >
+        <LogoMark size={64} plain />
+      </motion.div>
+      {ring.map(({ u, x, y }, i) => (
+        <motion.div
+          key={u.id}
+          className="absolute -translate-x-1/2 -translate-y-1/2"
+          style={{ left: x + '%', top: y + '%' }}
+          initial={reduce ? false : { opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.35 + i * 0.06 }}
+        >
+          <span className="flex size-[76px] items-center justify-center rounded-full bg-white shadow-[0_10px_24px_-14px_rgba(9,74,41,0.35)]">
+            <LogoTile src={UNI_LOGO[u.id]} short={UNI_SHORT[u.id]} size={52} />
+          </span>
+        </motion.div>
+      ))}
+    </div>
+  )
+}
+
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
+
+function DeadlineStrip({ go, n = 8 }: { go: (t: Tab) => void; n?: number }) {
+  const items = upcoming(n)
+  return (
+    <section>
+      <div className="mb-4 flex items-baseline justify-between gap-4">
+        <h2 className="text-2xl font-bold tracking-tight">Upcoming deadlines</h2>
+        <button type="button" onClick={() => go('deadlines')} className="shrink-0 text-[14px] font-semibold text-brand-700 hover:underline">All deadlines</button>
+      </div>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((d, i) => {
+          const left = daysLeft(d.date)
+          return (
+            <li key={i} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-200">
+              <div className="flex items-center gap-3">
+                <LogoTile src={UNI_LOGO[d.uniId]} short={UNI_SHORT[d.uniId]} size={40} />
+                <div className="min-w-0">
+                  <p className="truncate text-[15px] font-semibold text-ink">{d.uni}</p>
+                  <p className="text-[13px] tabular-nums text-muted">{d.approx ? 'Around ' + new Intl.DateTimeFormat('en-GB', { month: 'long' }).format(d.date) : dateFmt.format(d.date)}</p>
+                </div>
+              </div>
+              <p className="flex-1 text-[14px] leading-snug text-body">{d.label}</p>
+              <p className={`text-[14px] font-semibold tabular-nums ${left <= 7 ? 'text-reach' : left <= 30 ? 'text-target' : 'text-muted'}`}>
+                {left === 0 ? 'Today' : left === 1 ? 'Tomorrow' : `${left} days left`}
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
 function Landing({ go, useSample }: { go: (t: Tab) => void; useSample: () => void }) {
   const reduce = useReducedMotion()
   const enter = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: d, ease: [0.16, 1, 0.3, 1] as const } })
-  const next = upcoming(5)
 
   return (
-    <div className="flex flex-col gap-14 lg:gap-20">
-      <section className="grid grid-cols-1 items-center gap-10 pt-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pt-10">
+    <div className="flex flex-col gap-14 lg:gap-16">
+      <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pt-6">
         <div>
           <motion.h1 {...enter(0)} className="text-[38px] font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
             One profile for every university in Pakistan.
@@ -71,45 +154,9 @@ function Landing({ go, useSample }: { go: (t: Tab) => void; useSample: () => voi
             <Button variant="secondary" onClick={useSample}>Try a sample student</Button>
           </motion.div>
         </div>
-
-        <motion.div {...enter(0.2)}>
-          <Card className="p-5 shadow-[0_24px_48px_-24px_rgba(9,74,41,0.25)] sm:p-6">
-            <div className="flex items-center gap-3 border-b border-line pb-4">
-              <span className="flex size-10 items-center justify-center rounded-full bg-brand-50 text-[14px] font-bold text-brand-700">AS</span>
-              <div className="flex-1">
-                <p className="text-[15px] font-semibold">{sampleProfile.name}</p>
-                <p className="text-[13px] text-muted">FSc Pre-Engineering, {sampleProfile.city}</p>
-              </div>
-              <div className="text-right">
-                <p className="text-[13px] text-muted">FSc</p>
-                <p className="text-[15px] font-bold tabular-nums">{academics(sampleProfile).hssc?.toFixed(1)}%</p>
-              </div>
-            </div>
-            <MatchList p={sampleProfile} n={5} mixed />
-          </Card>
-        </motion.div>
+        <HeroGraphic />
       </section>
-
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight">Ten universities, one form</h2>
-          <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-body">
-            Each university weighs matric, FSc and its entry test differently. PakApp applies each one's published formula, so you see your real standing instead of a guess.
-          </p>
-          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
-            {universities.map((u) => (
-              <li key={u.id} className="text-[15px] text-ink">{u.fullName}</li>
-            ))}
-          </ul>
-        </div>
-        <Card className="px-5 py-4 sm:px-6">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[16px] font-bold">Coming up</h2>
-            <button type="button" onClick={() => go('deadlines')} className="text-[14px] font-semibold text-brand-700 hover:underline">All deadlines</button>
-          </div>
-          <DeadlineList items={next} />
-        </Card>
-      </section>
+      <DeadlineStrip go={go} />
     </div>
   )
 }
@@ -123,7 +170,7 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
   const stats = [
     { label: p.track === 'alevel' ? 'O Level equivalent' : 'Matric', value: a.ssc !== null ? `${a.ssc.toFixed(1)}%` : '-' },
     { label: p.track === 'alevel' ? 'A Level equivalent' : 'FSc', value: a.hssc !== null ? `${a.hssc.toFixed(1)}%` : '-' },
-    { label: 'Entry test', value: p.testPercent ? `${p.testPercent}%` : 'Not set' },
+    { label: 'Entry tests entered', value: `${TESTS.filter((t) => p.tests?.[t.id]).length} of ${TESTS.length}` },
   ]
 
   return (
@@ -153,23 +200,17 @@ function Dashboard({ p, go }: { p: Profile; go: (t: Tab) => void }) {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="flex flex-col gap-10">
         <Card className="px-5 py-4 sm:px-6">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[16px] font-bold">Programmes closest to your score</h2>
             <button type="button" onClick={() => go('universities')} className="text-[14px] font-semibold text-brand-700 hover:underline">See all</button>
           </div>
-          {p.testPercent ? <MatchList p={p} n={7} /> : (
-            <p className="py-6 text-[15px] text-body">Add an expected entry test score in your profile to see your chances. The Universities tab already shows the score you need for each programme.</p>
+          {TESTS.some((t) => p.tests?.[t.id]) || p.satScore || p.actScore ? <MatchList p={p} n={6} /> : (
+            <p className="py-6 text-[15px] text-body">Add your entry test scores in your profile to see your chances. The Universities tab already shows the score you need for each programme.</p>
           )}
         </Card>
-        <Card className="px-5 py-4 sm:px-6">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-[16px] font-bold">Coming up</h2>
-            <button type="button" onClick={() => go('deadlines')} className="text-[14px] font-semibold text-brand-700 hover:underline">All deadlines</button>
-          </div>
-          <DeadlineList items={upcoming(6)} />
-        </Card>
+        <DeadlineStrip go={go} />
       </div>
     </div>
   )

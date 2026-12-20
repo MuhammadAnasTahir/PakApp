@@ -1,8 +1,8 @@
 /** Crescent and star from the national flag, on a green tile. */
-export function LogoMark({ size = 32 }: { size?: number }) {
+export function LogoMark({ size = 32, plain }: { size?: number; plain?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" className="fill-brand-700" />
+      {!plain && <rect width="64" height="64" rx="14" className="fill-brand-700" />}
       <mask id="pakapp-crescent">
         <rect width="64" height="64" fill="#fff" />
         <circle cx="37" cy="27" r="15" fill="#000" />

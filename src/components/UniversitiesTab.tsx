@@ -50,7 +50,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
         <LogoTile src={UNI_LOGO[u.id]} short={UNI_SHORT[u.id] ?? u.name} size={48} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[16px] font-semibold text-ink">{u.fullName}</span>
-          <span className="block truncate text-[14px] text-muted">{u.city.split(',')[0]}{u.city.includes(',') ? ' and other campuses' : ''} <span className="px-1 text-line" aria-hidden>|</span> {sectorLabel(u.sector)}</span>
+          <span className="block truncate text-[14px] text-muted">{u.city.split(',')[0]}{u.city.includes(',') ? ' and other campuses' : ''} <span className="px-1 text-[#b8c2bd]" aria-hidden>|</span> {sectorLabel(u.sector)}</span>
         </span>
         <span className="hidden items-center gap-1.5 md:flex">
           {u.admissionType === 'holistic' ? (
@@ -108,7 +108,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
                   {u.name} has not published closing merits.
                   {(() => {
                     const g = evaluateGeneric(u, 'engineering', p)
-                    return g !== null ? <> Your aggregate would be <strong className="text-ink tabular-nums">{g.toFixed(2)}%</strong>.</> : ' Add your entry test score in your profile to see your aggregate.'
+                    return g !== null ? <> Your aggregate would be <strong className="text-ink tabular-nums">{g.toFixed(1)}%</strong>.</> : ' Add your entry test score in your profile to see your aggregate.'
                   })()}
                 </div>
               )}
@@ -135,10 +135,10 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
                               {pr.campus && <span className="text-[13px] text-muted">{pr.campus}</span>}
                             </td>
                             <td className="py-3 pr-3">
-                              <span className="block tabular-nums text-ink">{fmt(pr.lastClosingMerit)}%</span>
+                              <span className="block tabular-nums text-ink">{fmt(pr.lastClosingMerit)}</span>
                               <SourceTag confidence={pr.confidence} year={pr.meritYear} />
                             </td>
-                            <td className="py-3 pr-3 tabular-nums text-ink">{r.aggregate !== null ? `${r.aggregate.toFixed(2)}%` : '-'}</td>
+                            <td className="py-3 pr-3 tabular-nums text-ink">{r.aggregate !== null ? `${r.aggregate.toFixed(1)}%` : '-'}</td>
                             <td className="py-3 pr-3 tabular-nums text-ink">{r.badge === 'ineligible' ? '-' : needText(r.needOnTest, hasTest)}</td>
                             <td className="py-3">
                               <ChanceBadge badge={r.badge} />

@@ -206,7 +206,7 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
               </Step>
 
               <Step n={5} title="Your interests">
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid gap-5">
                   <Field label="Fields you're interested in">
                     <div className="flex flex-wrap gap-2">
                       {fieldOptions.map((f) => {

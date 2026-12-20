@@ -53,6 +53,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  // Keep the active tab visible when the tab bar scrolls on small screens.
+  useEffect(() => {
+    document.querySelector('[role=tab][aria-selected=true]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+  }, [tab])
+
   const setProfile = (p: Profile) => {
     setProfileState(p)
     localStorage.setItem(STORE, JSON.stringify(p))

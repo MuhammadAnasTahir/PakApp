@@ -1,5 +1,6 @@
 import { mdcat, evaluateMdcat, mdcatBadge, academics, type Profile } from '../lib/merit'
-import { Card, Field, Input, ChanceBadge, SourceTag } from './ui'
+import { Card, Field, Input, ChanceBadge, LogoTile } from './ui'
+import { medLogo } from '../lib/brand'
 
 export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfile: (p: Profile) => void }) {
   const { aggregate, academicPart } = evaluateMdcat(profile)
@@ -12,7 +13,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
     <div>
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight sm:text-[28px]">Medical colleges</h1>
-        <p className="mt-1 max-w-[62ch] text-[15px] text-body">MBBS merit in Punjab public colleges: matric 10%, FSc 40% and MDCAT 50%, worked out the way UHS does it.</p>
+        <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-body">Your MBBS merit for Punjab's public medical colleges is made of 10% of your matric marks, 40% of your FSc marks and 50% of your MDCAT score. This is the same method the University of Health Sciences in Lahore uses to make its merit lists.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
@@ -29,9 +30,9 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
 
             <div className="mt-5 border-t border-line pt-5">
               <p className="text-[13px] text-muted">Your MBBS aggregate</p>
-              <p className="mt-0.5 text-[34px] font-bold tabular-nums tracking-tight text-ink">{aggregate !== null ? `${aggregate.toFixed(4)}%` : '-'}</p>
+              <p className="mt-0.5 text-[34px] font-bold tabular-nums tracking-tight text-ink">{aggregate !== null ? `${aggregate.toFixed(1)}%` : '-'}</p>
               {academicPart !== null && aggregate === null && (
-                <p className="text-[14px] text-body">Your marks already give you {academicPart.toFixed(2)} of 50 points. Enter your MDCAT score for the rest.</p>
+                <p className="text-[14px] text-body">Your marks already give you {academicPart.toFixed(1)} of 50 points. Enter your MDCAT score for the rest.</p>
               )}
               {academicPart === null && <p className="text-[14px] text-body">Add your matric and FSc marks in your profile first.</p>}
             </div>
@@ -43,32 +44,42 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
           </Card>
         </aside>
 
-        <Card className="px-5 py-4 sm:px-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2">
-            <h2 className="text-[16px] font-bold">Last closing merit, 2025-26</h2>
-            <SourceTag confidence="third-party" />
+        <Card className="px-4 py-4 sm:px-6">
+          <h2 className="pb-3 text-[16px] font-bold">Last year's closing merit, 2025-26</h2>
+          <div className="hidden grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1.4fr)_96px] gap-4 border-b border-line pb-2 text-[13px] font-medium text-muted md:grid">
+            <span>College</span><span className="text-right">Closing merit</span><span>Note</span><span className="text-right">Chance</span>
           </div>
           <ul>
             {mdcat.closingMerits.map((c) => {
               const need = academicPart !== null ? ((c.lastClosingMerit - academicPart) / 0.5 / 100) * total : null
+              const logo = medLogo(c.college)
+              const eligible = !notPreMed && !lowFsc
+              let note: string
+              if (academicPart === null) note = 'Add your matric and FSc marks in your profile to see what you need here.'
+              else if (aggregate !== null) {
+                const diff = aggregate - c.lastClosingMerit
+                note = diff >= 0 ? `Your aggregate is ${diff.toFixed(1)} points above last year's closing merit.` : `Your aggregate is ${Math.abs(diff).toFixed(1)} points below last year's closing merit.`
+              } else if (need !== null && need > total) note = 'Even full marks in MDCAT would not reach last year\'s closing merit.'
+              else note = `You need about ${Math.ceil(need ?? 0)} out of ${total} in MDCAT to match last year's closing merit.`
               return (
-                <li key={c.college} className="flex items-center gap-4 border-t border-line py-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[15px] font-semibold text-ink">{c.college}</p>
-                    <p className="text-[14px] text-muted">{c.city}</p>
+                <li key={c.college} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-b border-line py-3.5 last:border-b-0 md:grid-cols-[minmax(0,1.3fr)_110px_minmax(0,1.4fr)_96px]">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <LogoTile src={logo.src} short={logo.short} size={40} />
+                    <div className="min-w-0">
+                      <p className="text-[15px] font-semibold leading-snug text-ink">{c.college}</p>
+                      <p className="text-[14px] text-muted">{c.city}</p>
+                    </div>
                   </div>
-                  <div className="hidden w-32 text-right sm:block">
-                    <p className="text-[15px] tabular-nums text-ink">{c.lastClosingMerit.toFixed(4)}%</p>
-                    {need !== null && <p className="text-[13px] tabular-nums text-muted">{need > total ? 'Out of reach' : `Needs ${Math.ceil(need)}/${total}`}</p>}
-                  </div>
-                  <div className="w-[92px] text-right">
-                    {aggregate !== null && !notPreMed && !lowFsc ? <ChanceBadge badge={mdcatBadge(aggregate, c.lastClosingMerit)} /> : <span className="text-muted">-</span>}
+                  <p className="text-right text-[15px] tabular-nums text-ink">{c.lastClosingMerit.toFixed(1)}%</p>
+                  <p className="col-span-2 text-[14px] leading-snug text-body md:col-span-1">{eligible ? note : notPreMed ? 'MBBS admission needs FSc Pre-Medical, so this college is not open to your group.' : `MBBS admission needs at least ${mdcat.eligibility.minHssc}% in FSc.`}</p>
+                  <div className="col-span-2 md:col-span-1 md:text-right">
+                    {!eligible ? <ChanceBadge badge="ineligible" /> : aggregate !== null ? <ChanceBadge badge={mdcatBadge(aggregate, c.lastClosingMerit)} /> : <span className="text-[14px] text-muted">-</span>}
                   </div>
                 </li>
               )
             })}
           </ul>
-          <p className="mt-2 text-[13px] text-muted">{mdcat.closingMeritNote} Medical merits sit close together, so the bands here are 1 point wide instead of 2.</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">These closing merits come from the final 2025-26 merit list for Punjab's public medical colleges. Medical merits sit very close together, so Safe means at least 1 point above last year's closing merit and Reach means at least 1 point below.</p>
         </Card>
       </div>
     </div>

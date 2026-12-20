@@ -16,7 +16,7 @@ function Modal({ open, onClose, labelledBy, children, wide }: { open: boolean; o
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
-    requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>('[data-autofocus], button')?.focus())
+    requestAnimationFrame(() => (panel.current?.querySelector<HTMLElement>('[data-autofocus]') ?? panel.current?.querySelector<HTMLElement>('button'))?.focus())
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''

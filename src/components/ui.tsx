@@ -85,11 +85,11 @@ export function SourceTag({ year }: { confidence?: Confidence; year?: number | n
 export function LogoTile({ src, short, size = 44 }: { src?: string; short: string; size?: number }) {
   const [broken, setBroken] = useState(!src)
   return (
-    <span style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white">
+    <span style={{ width: size, height: size }} className="flex shrink-0 items-center justify-center">
       {broken ? (
-        <span className="text-[12px] font-bold text-brand-700">{short}</span>
+        <span className="flex size-full items-center justify-center rounded-lg bg-brand-50 text-[12px] font-bold text-brand-700">{short}</span>
       ) : (
-        <img src={src} alt="" width={size} height={size} loading="lazy" onError={() => setBroken(true)} className="size-full object-contain p-1" />
+        <img src={src} alt="" width={size} height={size} loading="lazy" onError={() => setBroken(true)} className="size-full object-contain" />
       )}
     </span>
   )

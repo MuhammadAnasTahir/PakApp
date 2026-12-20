@@ -41,7 +41,7 @@ function icsDate(d: Date) {
   return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
 }
 
-export function downloadIcs(items: DatedItem[]) {
+export function downloadIcs(items: DatedItem[], name = 'pakapp-deadlines.ics') {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PakApp//Deadlines//EN']
   items.forEach((it, i) => {
     const end = new Date(it.date.getTime() + 86400000)
@@ -51,7 +51,18 @@ export function downloadIcs(items: DatedItem[]) {
   const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = 'pakapp-deadlines.ics'
+  a.download = name
   a.click()
   URL.revokeObjectURL(a.href)
+}
+
+/** Prefilled single-event links for Google Calendar and Outlook on the web. */
+export function calendarLinks(it: DatedItem) {
+  const end = new Date(it.date.getTime() + 86400000)
+  const title = `${it.uni}: ${it.label}`
+  const details = `Admissions portal: ${it.portal}\nAdded from PakApp.`
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const google = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${icsDate(it.date)}/${icsDate(end)}`, details }).toString()
+  const outlook = 'https://outlook.live.com/calendar/0/deeplink/compose?' + new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: title, startdt: iso(it.date), enddt: iso(end), allday: 'true', body: details }).toString()
+  return { google, outlook }
 }

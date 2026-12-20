@@ -282,7 +282,7 @@ export function mdcatBadge(agg: number, closing: number): Badge {
   return 'target'
 }
 
-export const fmt = (n: number | null | undefined, d = 2) => (n === null || n === undefined ? 'Not published' : n.toFixed(d))
+export const fmt = (n: number | null | undefined, d = 1) => (n === null || n === undefined ? 'Not published' : `${n.toFixed(d)}%`)
 
 export function profileComplete(p: Profile) {
   const a = academics(p)
