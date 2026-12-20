@@ -30,6 +30,13 @@ export interface Profile {
   cards?: Partial<Record<CardKind, string>>
   /** O and A Level students choose which tests they took. Missing means both. */
   testModes?: { entry: boolean; sat: boolean }
+  /** A Level students: Biology is one of their A Levels (needed for MBBS). */
+  aBiology?: boolean
+}
+
+/** MBBS is open to FSc Pre-Medical, or to A Level students with Biology. */
+export function medicalEligible(p: Profile) {
+  return p.track === 'alevel' ? !!p.aBiology : p.group === 'pre-medical'
 }
 
 export type CardKind = 'matric' | 'fsc' | 'olevel' | 'alevel'

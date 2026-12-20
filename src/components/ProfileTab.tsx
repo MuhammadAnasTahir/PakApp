@@ -51,6 +51,7 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
     if (target === 'fsc' && d.obtained) { next.fscObtained = String(d.obtained); if (d.total) next.fscTotal = String(d.total) }
     if (target === 'olevel' && d.grades) next.oGrades = [...d.grades, ...Array(8).fill('')].slice(0, 8)
     if (target === 'alevel' && d.grades) next.aGrades = [...d.grades, ...Array(3).fill('')].slice(0, 3)
+    if (target === 'alevel' && d.subjects) next.aBiology = d.subjects.some((x) => /biolog/i.test(x.subject))
     return next
     })
   }
@@ -161,6 +162,10 @@ export function ProfileTab({ profile, setProfile, onDone, onSave }: { profile: P
                             ))}
                           </div>
                         </Field>
+                        <label className="mt-3 flex items-center gap-2.5 text-[15px] text-body">
+                          <input type="checkbox" checked={!!profile.aBiology} onChange={(e) => set('aBiology', e.target.checked)} className="size-4 accent-brand-700" />
+                          Biology is one of my A Levels (needed for MBBS)
+                        </label>
                       </div>
                       <div className="sm:col-span-2">
                         <Field label="A Level grades" hint="3 subjects. Predicted grades are fine for now">
