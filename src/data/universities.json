@@ -881,20 +881,52 @@
         {
           "name": "BS Computer Science",
           "field": "computing",
-          "lastClosingMerit": 87.5,
-          "meritYear": 2024,
-          "confidence": "third-party",
-          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
-          "campus": "Islamabad"
+          "lastClosingMerit": 88.26,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
+        },
+        {
+          "name": "BS Artificial Intelligence",
+          "field": "computing",
+          "lastClosingMerit": 87.69,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
         },
         {
           "name": "BS Software Engineering",
           "field": "computing",
-          "lastClosingMerit": 86,
-          "meritYear": 2024,
-          "confidence": "third-party",
-          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
-          "campus": "Islamabad"
+          "lastClosingMerit": 87.2,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
+        },
+        {
+          "name": "BS Cyber Security",
+          "field": "computing",
+          "lastClosingMerit": 86.74,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
+        },
+        {
+          "name": "BS Data Science",
+          "field": "computing",
+          "lastClosingMerit": 86.52,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
         },
         {
           "name": "BS Electrical Engineering",
@@ -906,31 +938,24 @@
           "campus": "Islamabad"
         },
         {
+          "name": "BS Accounting & Finance",
+          "field": "business",
+          "lastClosingMerit": 63.1,
+          "meritYear": 2025,
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
+        },
+        {
           "name": "BBA",
           "field": "business",
-          "lastClosingMerit": 78,
-          "meritYear": 2024,
-          "confidence": "third-party",
-          "source": "https://blog.maqsad.io/blog/comsats-merit-list",
-          "campus": "Islamabad"
-        },
-        {
-          "name": "BS Computer Science",
-          "field": "computing",
-          "lastClosingMerit": 87.73,
+          "lastClosingMerit": 55.54,
           "meritYear": 2025,
-          "confidence": "third-party",
-          "source": "https://educated.pk/comsats-merit-list-spring-fall/",
-          "campus": "Lahore"
-        },
-        {
-          "name": "BS Software Engineering",
-          "field": "computing",
-          "lastClosingMerit": 85.31,
-          "meritYear": 2025,
-          "confidence": "third-party",
-          "source": "https://educated.pk/comsats-merit-list-spring-fall/",
-          "campus": "Lahore"
+          "confidence": "official",
+          "source": "https://ww2.comsats.edu.pk/ciitblogs/files/merit-list-2nd-2025/Closing-merits-Spring-2025.pdf",
+          "campus": "Islamabad",
+          "note": "Spring 2025, final closing merit (official)"
         },
         {
           "name": "BS Artificial Intelligence",
@@ -940,6 +965,56 @@
           "confidence": "third-party",
           "source": "https://educated.pk/comsats-merit-list-spring-fall/",
           "campus": "Lahore"
+        },
+        {
+          "name": "BS Computer Science",
+          "field": "computing",
+          "lastClosingMerit": 85,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://lahore.comsats.edu.pk/news/merit.aspx",
+          "campus": "Lahore",
+          "note": "Fall 2026, 2nd merit list (official)"
+        },
+        {
+          "name": "BS Software Engineering",
+          "field": "computing",
+          "lastClosingMerit": 82,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://lahore.comsats.edu.pk/news/merit.aspx",
+          "campus": "Lahore",
+          "note": "Fall 2026, 2nd merit list (official)"
+        },
+        {
+          "name": "BS Computer Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 78.01,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://lahore.comsats.edu.pk/news/merit.aspx",
+          "campus": "Lahore",
+          "note": "Fall 2026, 2nd merit list (official)"
+        },
+        {
+          "name": "BS Electrical Engineering",
+          "field": "engineering",
+          "lastClosingMerit": 67.89,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://lahore.comsats.edu.pk/news/merit.aspx",
+          "campus": "Lahore",
+          "note": "Fall 2026, 2nd merit list (official)"
+        },
+        {
+          "name": "BS Accounting & Finance",
+          "field": "business",
+          "lastClosingMerit": 57.16,
+          "meritYear": 2026,
+          "confidence": "official",
+          "source": "https://lahore.comsats.edu.pk/news/merit.aspx",
+          "campus": "Lahore",
+          "note": "Fall 2026, 2nd merit list (official)"
         },
         {
           "name": "BS Computer Science",
@@ -1055,84 +1130,96 @@
           "field": "computing",
           "lastClosingMerit": 86.02,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Computer Science (New Campus)",
           "field": "computing",
           "lastClosingMerit": 83.33,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Data Science (Old Campus)",
           "field": "computing",
           "lastClosingMerit": 86.1,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Software Engineering (Old Campus)",
           "field": "computing",
           "lastClosingMerit": 83.55,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Software Engineering (New Campus)",
           "field": "computing",
           "lastClosingMerit": 80.35,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "B.Sc Electrical Engineering",
           "field": "engineering",
           "lastClosingMerit": 76.691,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "Chemical Engineering",
           "field": "engineering",
           "lastClosingMerit": 72.885,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BBA (Institute of Business Administration)",
           "field": "business",
           "lastClosingMerit": 81.79,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BBIT",
           "field": "business",
           "lastClosingMerit": 81.829,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Accounting & Finance (Hailey College)",
           "field": "business",
           "lastClosingMerit": 78.45,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Physics",
           "field": "sciences",
           "lastClosingMerit": 76.37,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         },
         {
           "name": "BS Mathematics with Computer Science",
           "field": "sciences",
           "lastClosingMerit": 72.9,
           "meritYear": 2025,
-          "confidence": "official"
+          "confidence": "official",
+          "source": "https://pu.edu.pk/downloads/Merit-of-Last-Year-2025.pdf"
         }
       ],
       "sources": [
@@ -1364,8 +1451,8 @@
         "lastClosingMerit": 94.8677,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Allama Iqbal Medical College (AIMC)",
@@ -1373,8 +1460,8 @@
         "lastClosingMerit": 94.453,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Services Institute of Medical Sciences (SIMS)",
@@ -1382,8 +1469,8 @@
         "lastClosingMerit": 94.2273,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Nishtar Medical University",
@@ -1391,8 +1478,8 @@
         "lastClosingMerit": 94.1455,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Ameer-ud-Din Medical College",
@@ -1400,8 +1487,8 @@
         "lastClosingMerit": 94.0061,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Rawalpindi Medical University",
@@ -1409,8 +1496,8 @@
         "lastClosingMerit": 93.9263,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Fatima Jinnah Medical University (women)",
@@ -1418,8 +1505,8 @@
         "lastClosingMerit": 93.8136,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Faisalabad Medical University",
@@ -1427,8 +1514,8 @@
         "lastClosingMerit": 93.7924,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Quaid-e-Azam Medical College",
@@ -1436,8 +1523,8 @@
         "lastClosingMerit": 93.7182,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Gujranwala Medical College",
@@ -1445,8 +1532,8 @@
         "lastClosingMerit": 93.6742,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Sahiwal Medical College",
@@ -1454,8 +1541,8 @@
         "lastClosingMerit": 93.6606,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Khawaja Muhammad Safdar Medical College",
@@ -1463,8 +1550,8 @@
         "lastClosingMerit": 93.6273,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       },
       {
         "college": "Nawaz Sharif Medical College",
@@ -1472,11 +1559,11 @@
         "lastClosingMerit": 93.6015,
         "meritYear": 2026,
         "session": "2025-26",
-        "confidence": "third-party",
-        "source": "https://www.pakadmissions.com/med-merit/punjab"
+        "confidence": "official",
+        "source": "https://www.uhs.edu.pk/13selecionlistpublicom25.php"
       }
     ],
-    "closingMeritNote": "Punjab public colleges, 2025-26 session, final list. A prep site's figures (KEMU and AIMC match UHS news reports).",
+    "closingMeritNote": "Punjab public colleges, 2025-26 session: the lowest Open Merit aggregate at each college in UHS's thirteenth and final college-wise selection list.",
     "sources": [
       "https://www.uhs.edu.pk/downloads/CalcAggregatePerctg.pdf",
       "https://uhs.edu.pk/mcat/aggregate.pdf"
@@ -1484,7 +1571,7 @@
   },
   "gaps": [
     "No closing merits for PIEAS or NED. LUMS and IBA are holistic, so they have none.",
-    "Most closing merits are prep-site estimates (third-party). Only Punjab University 2025 and Air University 2026 are official.",
+    "Official closing merits: Punjab University 2025, Air University 2026, COMSATS Islamabad (Spring 2025) and Lahore (Fall 2026), and all Punjab medical colleges (UHS 2025-26). NUST, FAST and GIKI publish no closing aggregates on their own sites, so theirs come from prep sites.",
     "COMSATS formula (third-party), GIKI 85/15 reading (inferred), PU test share (inferred)",
     "Test total marks for NUST NET, FAST and GIKI. Several application fees"
   ]

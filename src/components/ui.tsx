@@ -91,8 +91,12 @@ export function ChanceBadge({ badge, percent }: { badge: Badge; percent?: number
   )
 }
 
-export function SourceTag({ year }: { confidence?: Confidence; year?: number | null }) {
-  return year ? <span className="text-[13px] text-muted">{year} list</span> : null
+/** Where a closing merit comes from: the university's own list, or a prep site when the university publishes none. */
+export function SourceTag({ confidence, year, source }: { confidence?: Confidence; year?: number | null; source?: string }) {
+  const label = `${confidence === 'official' ? 'Official' : 'Prep site'}${year ? `, ${year}` : ''}`
+  return source ? (
+    <a href={source} target="_blank" rel="noreferrer" className="block text-[13px] text-muted underline decoration-line underline-offset-2 hover:text-brand-700">{label}</a>
+  ) : <span className="block text-[13px] text-muted">{label}</span>
 }
 
 /** An institution's logo on a white tile, with a text monogram if the image is missing. */

@@ -137,7 +137,7 @@ function UniversityRow({ u, p, filter, open, toggle }: { u: University; p: Profi
                             </td>
                             <td className="py-3 pr-3">
                               <span className="block tabular-nums text-ink">{fmt(pr.lastClosingMerit)}</span>
-                              <SourceTag confidence={pr.confidence} year={pr.meritYear} />
+                              <SourceTag confidence={pr.confidence} year={pr.meritYear} source={pr.source} />
                             </td>
                             <td className="py-3 pr-3 tabular-nums text-ink">{r.aggregate !== null ? `${r.aggregate.toFixed(1)}%` : '-'}</td>
                             <td className="py-3 pr-3 tabular-nums text-ink">{r.badge === 'ineligible' ? '-' : needText(r.needOnTest, hasTest)}</td>
@@ -216,6 +216,7 @@ export function UniversitiesTab({ profile }: { profile: Profile }) {
         <span className="flex items-center gap-1.5"><ChanceBadge badge="target" /> within 2 points</span>
         <span className="flex items-center gap-1.5"><ChanceBadge badge="reach" /> 2 or more points below</span>
         <span className="basis-full">The percentage is an estimated chance from the gap between your aggregate and last year's closing merit: level with it is 50%, 2 points above is about 73%. Cutoffs move a little each year, so it never goes above 97%.</span>
+        <span className="basis-full">Closing merits come from each university's own merit lists where it publishes them (Official). NUST, FAST and GIKI publish none, so theirs come from prep sites. Click a source to open it.</span>
       </div>
 
       <Stagger className="flex flex-col gap-3">

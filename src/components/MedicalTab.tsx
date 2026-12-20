@@ -1,5 +1,5 @@
 import { mdcat, evaluateMdcat, mdcatBadge, chancePercent, academics, medicalEligible, type Profile } from '../lib/merit'
-import { Card, Field, Input, ChanceBadge, LogoTile } from './ui'
+import { Card, Field, Input, ChanceBadge, LogoTile, SourceTag } from './ui'
 import { medLogo } from '../lib/brand'
 import { Stagger, StaggerItem, CountUp } from './motion'
 
@@ -74,7 +74,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
                       <p className="text-[14px] text-muted">{c.city}</p>
                     </div>
                   </div>
-                  <p className="text-right text-[15px] tabular-nums text-ink">{c.lastClosingMerit.toFixed(1)}%</p>
+                  <div className="text-right"><p className="text-[15px] tabular-nums text-ink">{c.lastClosingMerit.toFixed(1)}%</p><SourceTag confidence={c.confidence} source={c.source} /></div>
                   <p className="col-span-2 text-[14px] leading-snug text-body md:col-span-1">{eligible ? note : notPreMed ? (alevel ? 'MBBS admission needs Biology as one of your A Levels, so this college is not open to you yet.' : 'MBBS admission needs FSc Pre-Medical or Biology at A Level, so this college is not open to your group.') : `MBBS admission needs at least ${mdcat.eligibility.minHssc}% in ${hsscName}.`}</p>
                   <div className="col-span-2 md:col-span-1 md:text-right">
                     {!eligible ? <ChanceBadge badge="ineligible" /> : aggregate !== null ? <ChanceBadge badge={mdcatBadge(aggregate, c.lastClosingMerit)} percent={chancePercent(aggregate, c.lastClosingMerit, 1)} /> : <span className="text-[14px] text-muted">-</span>}
@@ -83,7 +83,7 @@ export function MedicalTab({ profile, setProfile }: { profile: Profile; setProfi
               )
             })}
           </Stagger>
-          <p className="mt-3 text-[13px] leading-relaxed text-muted">These closing merits come from the final 2025-26 merit list for Punjab's public medical colleges. Medical merits sit very close together, so Safe means at least 1 point above last year's closing merit and Reach means at least 1 point below.</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">These closing merits are the lowest open-merit aggregate at each college in UHS's official thirteenth and final 2025-26 selection list. Medical merits sit very close together, so Safe means at least 1 point above last year's closing merit and Reach means at least 1 point below.</p>
         </Card>
       </div>
     </div>
